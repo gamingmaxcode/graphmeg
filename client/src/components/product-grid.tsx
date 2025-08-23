@@ -26,7 +26,7 @@ export default function ProductGrid() {
   const hasMore = products && products.length > visibleProducts;
 
   return (
-    <section id="categories" className="py-12">
+    <section id="services" className="py-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
           <h3 className="text-3xl font-semibold text-brand-black mb-4">Layanan Berdasarkan Kategori</h3>
