@@ -20,7 +20,7 @@ export default function Footer() {
           <div>
             <h4 className="text-xl font-semibold text-brand-black mb-4">Graphmeg</h4>
             <p className="text-brand-grey mb-6">
-              Wujudkan ide Anda dengan koleksi produk minimalis yang dikurasi khusus.
+              Wujudkan ide kreatif bisnis Anda dengan layanan desain grafis dan percetakan profesional.
             </p>
             
             {/* Social Media Links */}
@@ -101,26 +101,26 @@ export default function Footer() {
           
           {/* Categories */}
           <div>
-            <h5 className="font-medium text-brand-black mb-4">Kategori</h5>
+            <h5 className="font-medium text-brand-black mb-4">Layanan</h5>
             <ul className="space-y-2">
               <li>
-                <a href="#" className="text-brand-grey hover:text-brand-black transition-colors" data-testid="link-home-decor">
-                  Rumah & Dekorasi
+                <a href="#" className="text-brand-grey hover:text-brand-black transition-colors" data-testid="link-design">
+                  Desain Grafis
                 </a>
               </li>
               <li>
-                <a href="#" className="text-brand-grey hover:text-brand-black transition-colors" data-testid="link-fashion-accessories">
-                  Aksesori Fashion
+                <a href="#" className="text-brand-grey hover:text-brand-black transition-colors" data-testid="link-printing">
+                  Percetakan
                 </a>
               </li>
               <li>
-                <a href="#" className="text-brand-grey hover:text-brand-black transition-colors" data-testid="link-tech-gadgets">
-                  Gadget Teknologi
+                <a href="#" className="text-brand-grey hover:text-brand-black transition-colors" data-testid="link-branding">
+                  Branding
                 </a>
               </li>
               <li>
-                <a href="#" className="text-brand-grey hover:text-brand-black transition-colors" data-testid="link-lifestyle">
-                  Gaya Hidup
+                <a href="#" className="text-brand-grey hover:text-brand-black transition-colors" data-testid="link-digital">
+                  Digital Marketing
                 </a>
               </li>
             </ul>
@@ -130,7 +130,7 @@ export default function Footer() {
           <div>
             <h5 className="font-medium text-brand-black mb-4">Tetap Terhubung</h5>
             <p className="text-brand-grey mb-4">
-              Berlangganan untuk mendapatkan update produk baru dan penawaran khusus.
+              Berlangganan untuk mendapatkan update layanan terbaru dan penawaran khusus.
             </p>
             <form onSubmit={handleSubscribe} className="flex">
               <Input

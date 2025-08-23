@@ -48,96 +48,96 @@ export class MemStorage implements IStorage {
   }
 
   private async initializeSampleData() {
-    // Sample products
+    // Sample services
     const sampleProducts = [
       {
-        name: "Kursi Minimalis",
-        description: "Garis bersih, kenyamanan maksimal. Kursi yang dibuat dengan indah menggabungkan estetika modern dengan kenyamanan luar biasa.",
-        price: 4485000, // Rp 4,485,000
-        category: "home",
+        name: "Desain Logo Profesional",
+        description: "Menciptakan identitas brand yang kuat dengan desain logo yang memorable dan profesional. Termasuk 3 konsep desain dan revisi unlimited.",
+        price: 750000, // Rp 750,000
+        category: "design",
         images: [
-          "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=800",
+          "https://images.unsplash.com/photo-1626785774573-4b799315345d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=800",
+          "https://images.unsplash.com/photo-1611224923853-80b023f02d71?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=800",
+        ],
+        whatsappNumber: "+628123456789",
+        shopeeLink: "https://shopee.co.id/desain-logo-profesional",
+      },
+      {
+        name: "Cetak Brosur A4",
+        description: "Cetak brosur berkualitas tinggi dengan kertas premium 230gsm. Minimal order 100 lembar, warna full color.",
+        price: 350000, // Rp 350,000
+        category: "printing",
+        images: [
           "https://images.unsplash.com/photo-1586953208448-b95a79798f07?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=800",
         ],
         whatsappNumber: "+628123456789",
-        shopeeLink: "https://shopee.co.id/kursi-minimalis",
+        shopeeLink: "https://shopee.co.id/cetak-brosur-a4",
       },
       {
-        name: "Tas Kulit Premium",
-        description: "Keahlian kulit premium dengan desain yang tak lekang oleh waktu.",
-        price: 2385000, // Rp 2,385,000
-        category: "accessories",
+        name: "Desain Poster Event",
+        description: "Desain poster yang eye-catching untuk event, konser, atau promosi bisnis Anda. Siap cetak dalam berbagai ukuran.",
+        price: 450000, // Rp 450,000
+        category: "design",
         images: [
-          "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=800",
+          "https://images.unsplash.com/photo-1611224923853-80b023f02d71?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=800",
         ],
         whatsappNumber: "+628123456789",
-        shopeeLink: "https://shopee.co.id/tas-kulit-premium",
+        shopeeLink: "https://shopee.co.id/desain-poster-event",
       },
       {
-        name: "Lampu Meja",
-        description: "Desain geometris modern dengan pencahayaan hangat.",
-        price: 1335000, // Rp 1,335,000
-        category: "home",
+        name: "Cetak Banner Outdoor",
+        description: "Cetak banner outdoor tahan cuaca dengan bahan flexi premium. Ukuran custom sesuai kebutuhan, cocok untuk promosi bisnis.",
+        price: 125000, // Rp 125,000 per m²
+        category: "printing",
         images: [
-          "https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=800",
+          "https://images.unsplash.com/photo-1581833971358-2c8b550f87b3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=800",
         ],
         whatsappNumber: "+628123456789",
-        shopeeLink: "https://shopee.co.id/lampu-meja",
+        shopeeLink: "https://shopee.co.id/cetak-banner-outdoor",
       },
       {
-        name: "Headphone Nirkabel",
-        description: "Kualitas suara premium dengan desain minimalis.",
-        price: 2985000, // Rp 2,985,000
-        category: "tech",
+        name: "Paket Branding Lengkap",
+        description: "Paket lengkap untuk membangun identitas brand bisnis Anda. Termasuk logo, kartu nama, kop surat, dan brand guideline.",
+        price: 2500000, // Rp 2,500,000
+        category: "design",
         images: [
-          "https://images.unsplash.com/photo-1484704849700-f032a568e944?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=800",
+          "https://images.unsplash.com/photo-1626785774573-4b799315345d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=800",
         ],
         whatsappNumber: "+628123456789",
-        shopeeLink: "https://shopee.co.id/headphone-nirkabel",
+        shopeeLink: "https://shopee.co.id/paket-branding-lengkap",
       },
       {
-        name: "Set Pot Tanaman",
-        description: "Pot keramik modern untuk taman rumah Anda.",
-        price: 675000, // Rp 675,000
-        category: "home",
+        name: "Cetak Kartu Nama Premium",
+        description: "Kartu nama eksklusif dengan finishing premium. Pilihan kertas art paper, linen, atau laminasi doff. Minimal 1 box (100 pcs).",
+        price: 150000, // Rp 150,000
+        category: "printing",
         images: [
-          "https://images.unsplash.com/photo-1485955900006-10f4d324d411?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=800",
+          "https://images.unsplash.com/photo-1586953208448-b95a79798f07?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=800",
         ],
         whatsappNumber: "+628123456789",
-        shopeeLink: "https://shopee.co.id/set-pot-tanaman",
+        shopeeLink: "https://shopee.co.id/cetak-kartu-nama-premium",
       },
       {
-        name: "Mug Kopi",
-        description: "Teman pagi yang sempurna dengan desain bersih.",
-        price: 375000, // Rp 375,000
-        category: "home",
+        name: "Desain Feed Instagram",
+        description: "Paket desain feed Instagram yang konsisten dan menarik untuk meningkatkan engagement followers Anda. 9 design template.",
+        price: 650000, // Rp 650,000
+        category: "design",
         images: [
-          "https://images.unsplash.com/photo-1544787219-7f47ccb76574?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=800",
+          "https://images.unsplash.com/photo-1611224923853-80b023f02d71?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=800",
         ],
         whatsappNumber: "+628123456789",
-        shopeeLink: "https://shopee.co.id/mug-kopi",
+        shopeeLink: "https://shopee.co.id/desain-feed-instagram",
       },
       {
-        name: "Dompet Kulit",
-        description: "Ramping dan fungsional dengan bahan premium.",
-        price: 1185000, // Rp 1,185,000
-        category: "accessories",
+        name: "Cetak Stiker Custom",
+        description: "Cetak stiker vinyl dengan cutting custom sesuai desain Anda. Waterproof dan tahan lama, cocok untuk branding atau dekorasi.",
+        price: 75000, // Rp 75,000 per 10 pcs
+        category: "printing",
         images: [
-          "https://images.unsplash.com/photo-1627123424574-724758594e93?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=800",
+          "https://images.unsplash.com/photo-1581833971358-2c8b550f87b3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=800",
         ],
         whatsappNumber: "+628123456789",
-        shopeeLink: "https://shopee.co.id/dompet-kulit",
-      },
-      {
-        name: "Smartphone",
-        description: "Teknologi terkini dengan desain yang elegan.",
-        price: 10485000, // Rp 10,485,000
-        category: "tech",
-        images: [
-          "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=800",
-        ],
-        whatsappNumber: "+628123456789",
-        shopeeLink: "https://shopee.co.id/smartphone",
+        shopeeLink: "https://shopee.co.id/cetak-stiker-custom",
       },
     ];
 

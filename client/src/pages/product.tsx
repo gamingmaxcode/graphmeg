@@ -55,7 +55,7 @@ export default function Product() {
         <Header />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
           <div className="text-center">
-            <h1 className="text-2xl font-semibold text-brand-black mb-4">Produk tidak ditemukan</h1>
+            <h1 className="text-2xl font-semibold text-brand-black mb-4">Layanan tidak ditemukan</h1>
             <Link href="/">
               <Button data-testid="button-back-home">Kembali ke Beranda</Button>
             </Link>
@@ -67,7 +67,7 @@ export default function Product() {
 
   const formatPrice = (price: number) => `Rp ${price.toLocaleString('id-ID')}`;
 
-  const whatsappMessage = `Halo! Saya tertarik dengan ${product.name} - ${window.location.href}`;
+  const whatsappMessage = `Halo! Saya tertarik dengan layanan ${product.name} - ${window.location.href}`;
   const whatsappUrl = `https://wa.me/${product.whatsappNumber?.replace('+', '')}?text=${encodeURIComponent(whatsappMessage)}`;
 
   return (
@@ -83,7 +83,7 @@ export default function Product() {
             data-testid="button-back"
           >
             <ArrowLeft className="w-4 h-4 mr-2" />
-            Kembali ke Produk
+            Kembali ke Layanan
           </Button>
         </Link>
 
@@ -143,25 +143,22 @@ export default function Product() {
               </div>
             </div>
 
-            {/* Color Options */}
+            {/* Service Options */}
             <div className="mb-6">
-              <h4 className="font-medium text-brand-black mb-3">Pilihan Warna</h4>
-              <div className="flex space-x-3">
-                {["black", "white", "grey"].map((color) => (
-                  <button
-                    key={color}
-                    onClick={() => setSelectedColor(color)}
-                    className={`w-8 h-8 rounded-full border-2 transition-colors ${
-                      selectedColor === color 
-                        ? "border-brand-black ring-2 ring-brand-black ring-offset-2" 
-                        : "border-brand-border hover:border-brand-black"
-                    } ${
-                      color === "black" ? "bg-black" :
-                      color === "white" ? "bg-white" : "bg-brand-grey"
-                    }`}
-                    data-testid={`button-color-${color}`}
-                  />
-                ))}
+              <h4 className="font-medium text-brand-black mb-3">Pilihan Paket</h4>
+              <div className="space-y-2">
+                <div className="flex items-center space-x-2">
+                  <input type="radio" name="package" id="basic" className="text-brand-black" defaultChecked />
+                  <label htmlFor="basic" className="text-brand-text">Paket Basic</label>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <input type="radio" name="package" id="premium" className="text-brand-black" />
+                  <label htmlFor="premium" className="text-brand-text">Paket Premium</label>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <input type="radio" name="package" id="enterprise" className="text-brand-black" />
+                  <label htmlFor="enterprise" className="text-brand-text">Paket Enterprise</label>
+                </div>
               </div>
             </div>
 
@@ -240,7 +237,7 @@ export default function Product() {
         {/* Related Products */}
         {relatedProducts && relatedProducts.length > 0 && (
           <div className="mt-16 border-t border-brand-border pt-12">
-            <h2 className="text-2xl font-semibold text-brand-black mb-8">Produk Serupa</h2>
+            <h2 className="text-2xl font-semibold text-brand-black mb-8">Layanan Serupa</h2>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
               {relatedProducts.map((relatedProduct) => (
                 <Link key={relatedProduct.id} href={`/product/${relatedProduct.id}`}>

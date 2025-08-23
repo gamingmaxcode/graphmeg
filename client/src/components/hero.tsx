@@ -10,22 +10,22 @@ export default function Hero() {
               Make your ideas<br />become true
             </h2>
             <p className="text-lg text-brand-grey mb-8 leading-relaxed">
-              Temukan koleksi produk minimalis yang dikurasi khusus untuk mewujudkan visi Anda. 
-              Dari kebutuhan rumah modern hingga aksesori inovatif.
+              Layanan desain grafis dan percetakan profesional untuk mewujudkan visi kreatif bisnis Anda. 
+              Dari branding hingga material promosi berkualitas tinggi.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
               <Button 
                 className="bg-brand-black text-brand-white px-8 py-3 hover:bg-gray-800 font-medium"
                 data-testid="button-shop-now"
               >
-                Belanja Sekarang
+                Pesan Sekarang
               </Button>
               <Button 
                 variant="outline"
                 className="border-brand-border text-brand-text px-8 py-3 hover:bg-brand-bg font-medium"
                 data-testid="button-view-catalog"
               >
-                Lihat Katalog
+                Lihat Layanan
               </Button>
             </div>
           </div>

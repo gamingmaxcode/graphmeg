@@ -23,7 +23,7 @@ export default function Header() {
           {/* Navigation */}
           <nav className="hidden md:flex space-x-8">
             <Link href="/" className="text-brand-text hover:text-brand-black transition-colors" data-testid="link-products">
-              Produk
+              Layanan
             </Link>
             <a href="#categories" className="text-brand-text hover:text-brand-black transition-colors" data-testid="link-categories">
               Kategori
@@ -78,7 +78,7 @@ export default function Header() {
           <div className="md:hidden border-t border-brand-border py-4">
             <nav className="flex flex-col space-y-4">
               <Link href="/" className="text-brand-text hover:text-brand-black transition-colors" data-testid="link-mobile-products">
-                Produk
+                Layanan
               </Link>
               <a href="#categories" className="text-brand-text hover:text-brand-black transition-colors" data-testid="link-mobile-categories">
                 Kategori
