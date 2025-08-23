@@ -749,8 +749,6 @@ export default function AdminPanel() {
                   id="price"
                   name="price"
                   type="number"
-                  step="1000"
-                  min="0"
                   defaultValue={editingProduct?.price ?? ""}
                   required
                   data-testid="input-product-price"
