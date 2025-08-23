@@ -69,22 +69,22 @@ export default function Footer() {
             <h5 className="font-medium text-brand-black mb-4">Tautan Cepat</h5>
             <ul className="space-y-2">
               <li>
-                <a href="#" className="text-brand-grey hover:text-brand-black transition-colors" data-testid="link-about">
+                <a href="/about" className="text-brand-grey hover:text-brand-black transition-colors" data-testid="link-about">
                   Tentang Kami
                 </a>
               </li>
               <li>
-                <a href="#" className="text-brand-grey hover:text-brand-black transition-colors" data-testid="link-contact">
+                <a href="/contact" className="text-brand-grey hover:text-brand-black transition-colors" data-testid="link-contact">
                   Kontak
                 </a>
               </li>
               <li>
-                <a href="#" className="text-brand-grey hover:text-brand-black transition-colors" data-testid="link-faq">
+                <a href="/faq" className="text-brand-grey hover:text-brand-black transition-colors" data-testid="link-faq">
                   FAQ
                 </a>
               </li>
               <li>
-                <a href="#" className="text-brand-grey hover:text-brand-black transition-colors" data-testid="link-shipping">
+                <a href="/shipping" className="text-brand-grey hover:text-brand-black transition-colors" data-testid="link-shipping">
                   Info Pengiriman
                 </a>
               </li>
