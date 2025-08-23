@@ -9,7 +9,8 @@ import {
   type Setting,
   type InsertSetting,
 } from "@shared/schema";
-import { randomUUID } from "crypto";
+import { db } from "./db";
+import { eq, and, gt } from "drizzle-orm";
 
 export interface IStorage {
   // Product operations
@@ -33,238 +34,103 @@ export interface IStorage {
   getSettings(): Promise<Setting[]>;
 }
 
-export class MemStorage implements IStorage {
-  private products: Map<string, Product>;
-  private flashSales: Map<string, FlashSale>;
-  private settings: Map<string, Setting>;
-
-  constructor() {
-    this.products = new Map();
-    this.flashSales = new Map();
-    this.settings = new Map();
-    
-    // Initialize with sample data
-    this.initializeSampleData();
-  }
-
-  private async initializeSampleData() {
-    // Sample services
-    const sampleProducts = [
-      {
-        name: "Desain Logo Profesional",
-        description: "Menciptakan identitas brand yang kuat dengan desain logo yang memorable dan profesional. Termasuk 3 konsep desain dan revisi unlimited.",
-        price: 750000, // Rp 750,000
-        category: "design",
-        images: [
-          "https://images.unsplash.com/photo-1626785774573-4b799315345d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=800",
-          "https://images.unsplash.com/photo-1611224923853-80b023f02d71?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=800",
-        ],
-        whatsappNumber: "+628123456789",
-        shopeeLink: "https://shopee.co.id/desain-logo-profesional",
-      },
-      {
-        name: "Cetak Brosur A4",
-        description: "Cetak brosur berkualitas tinggi dengan kertas premium 230gsm. Minimal order 100 lembar, warna full color.",
-        price: 350000, // Rp 350,000
-        category: "printing",
-        images: [
-          "https://images.unsplash.com/photo-1586953208448-b95a79798f07?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=800",
-        ],
-        whatsappNumber: "+628123456789",
-        shopeeLink: "https://shopee.co.id/cetak-brosur-a4",
-      },
-      {
-        name: "Desain Poster Event",
-        description: "Desain poster yang eye-catching untuk event, konser, atau promosi bisnis Anda. Siap cetak dalam berbagai ukuran.",
-        price: 450000, // Rp 450,000
-        category: "design",
-        images: [
-          "https://images.unsplash.com/photo-1611224923853-80b023f02d71?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=800",
-        ],
-        whatsappNumber: "+628123456789",
-        shopeeLink: "https://shopee.co.id/desain-poster-event",
-      },
-      {
-        name: "Cetak Banner Outdoor",
-        description: "Cetak banner outdoor tahan cuaca dengan bahan flexi premium. Ukuran custom sesuai kebutuhan, cocok untuk promosi bisnis.",
-        price: 125000, // Rp 125,000 per m²
-        category: "printing",
-        images: [
-          "https://images.unsplash.com/photo-1581833971358-2c8b550f87b3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=800",
-        ],
-        whatsappNumber: "+628123456789",
-        shopeeLink: "https://shopee.co.id/cetak-banner-outdoor",
-      },
-      {
-        name: "Paket Branding Lengkap",
-        description: "Paket lengkap untuk membangun identitas brand bisnis Anda. Termasuk logo, kartu nama, kop surat, dan brand guideline.",
-        price: 2500000, // Rp 2,500,000
-        category: "design",
-        images: [
-          "https://images.unsplash.com/photo-1626785774573-4b799315345d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=800",
-        ],
-        whatsappNumber: "+628123456789",
-        shopeeLink: "https://shopee.co.id/paket-branding-lengkap",
-      },
-      {
-        name: "Cetak Kartu Nama Premium",
-        description: "Kartu nama eksklusif dengan finishing premium. Pilihan kertas art paper, linen, atau laminasi doff. Minimal 1 box (100 pcs).",
-        price: 150000, // Rp 150,000
-        category: "printing",
-        images: [
-          "https://images.unsplash.com/photo-1586953208448-b95a79798f07?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=800",
-        ],
-        whatsappNumber: "+628123456789",
-        shopeeLink: "https://shopee.co.id/cetak-kartu-nama-premium",
-      },
-      {
-        name: "Desain Feed Instagram",
-        description: "Paket desain feed Instagram yang konsisten dan menarik untuk meningkatkan engagement followers Anda. 9 design template.",
-        price: 650000, // Rp 650,000
-        category: "design",
-        images: [
-          "https://images.unsplash.com/photo-1611224923853-80b023f02d71?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=800",
-        ],
-        whatsappNumber: "+628123456789",
-        shopeeLink: "https://shopee.co.id/desain-feed-instagram",
-      },
-      {
-        name: "Cetak Stiker Custom",
-        description: "Cetak stiker vinyl dengan cutting custom sesuai desain Anda. Waterproof dan tahan lama, cocok untuk branding atau dekorasi.",
-        price: 75000, // Rp 75,000 per 10 pcs
-        category: "printing",
-        images: [
-          "https://images.unsplash.com/photo-1581833971358-2c8b550f87b3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=800",
-        ],
-        whatsappNumber: "+628123456789",
-        shopeeLink: "https://shopee.co.id/cetak-stiker-custom",
-      },
-    ];
-
-    for (const productData of sampleProducts) {
-      await this.createProduct(productData);
-    }
-
-    // Sample flash sales
-    const now = new Date();
-    const flashSaleEnd = new Date(now.getTime() + 24 * 60 * 60 * 1000); // 24 hours from now
-    
-    const firstProduct = Array.from(this.products.values())[0];
-    if (firstProduct) {
-      await this.createFlashSale({
-        productId: firstProduct.id,
-        discountPercentage: 50,
-        endDate: flashSaleEnd,
-      });
-    }
-
-    // Sample settings
-    await this.setSetting({ key: "site_title", value: "Graphmeg" });
-    await this.setSetting({ key: "site_tagline", value: "Make your ideas become true" });
-    await this.setSetting({ key: "whatsapp_number", value: "+628123456789" });
-    await this.setSetting({ key: "instagram_url", value: "https://instagram.com/graphmeg" });
-    await this.setSetting({ key: "facebook_url", value: "https://facebook.com/graphmeg" });
-    await this.setSetting({ key: "twitter_url", value: "https://twitter.com/graphmeg" });
-  }
-
+export class DatabaseStorage implements IStorage {
   // Product operations
   async getProducts(): Promise<Product[]> {
-    return Array.from(this.products.values()).filter(p => p.isActive);
+    return await db.select().from(products).where(eq(products.isActive, true));
   }
 
   async getProduct(id: string): Promise<Product | undefined> {
-    return this.products.get(id);
+    const [product] = await db.select().from(products).where(eq(products.id, id));
+    return product || undefined;
   }
 
   async getProductsByCategory(category: string): Promise<Product[]> {
-    return Array.from(this.products.values()).filter(
-      p => p.isActive && (category === "all" || p.category === category)
+    if (category === "all") {
+      return await db.select().from(products).where(eq(products.isActive, true));
+    }
+    return await db.select().from(products).where(
+      and(eq(products.isActive, true), eq(products.category, category))
     );
   }
 
   async createProduct(insertProduct: InsertProduct): Promise<Product> {
-    const id = randomUUID();
-    const product: Product = {
-      ...insertProduct,
-      id,
-      createdAt: new Date(),
-      salePrice: insertProduct.salePrice ?? null,
-      isNew: insertProduct.isNew ?? true,
-      isActive: insertProduct.isActive ?? true,
-      whatsappNumber: insertProduct.whatsappNumber ?? null,
-      shopeeLink: insertProduct.shopeeLink ?? null,
-    };
-    this.products.set(id, product);
+    const [product] = await db
+      .insert(products)
+      .values(insertProduct)
+      .returning();
     return product;
   }
 
   async updateProduct(id: string, updateData: Partial<InsertProduct>): Promise<Product | undefined> {
-    const existing = this.products.get(id);
-    if (!existing) return undefined;
-
-    const updated: Product = { ...existing, ...updateData };
-    this.products.set(id, updated);
-    return updated;
+    const [updated] = await db
+      .update(products)
+      .set(updateData)
+      .where(eq(products.id, id))
+      .returning();
+    return updated || undefined;
   }
 
   async deleteProduct(id: string): Promise<boolean> {
-    return this.products.delete(id);
+    const result = await db.delete(products).where(eq(products.id, id));
+    return (result.rowCount ?? 0) > 0;
   }
 
   // Flash sale operations
   async getFlashSales(): Promise<FlashSale[]> {
-    return Array.from(this.flashSales.values());
+    return await db.select().from(flashSales);
   }
 
   async getActiveFlashSales(): Promise<FlashSale[]> {
     const now = new Date();
-    return Array.from(this.flashSales.values()).filter(
-      fs => fs.isActive && fs.endDate > now
+    return await db.select().from(flashSales).where(
+      and(eq(flashSales.isActive, true), gt(flashSales.endDate, now))
     );
   }
 
   async createFlashSale(insertFlashSale: InsertFlashSale): Promise<FlashSale> {
-    const id = randomUUID();
-    const flashSale: FlashSale = {
-      ...insertFlashSale,
-      id,
-      isActive: insertFlashSale.isActive ?? true,
-    };
-    this.flashSales.set(id, flashSale);
+    const [flashSale] = await db
+      .insert(flashSales)
+      .values(insertFlashSale)
+      .returning();
     return flashSale;
   }
 
   async updateFlashSale(id: string, updateData: Partial<InsertFlashSale>): Promise<FlashSale | undefined> {
-    const existing = this.flashSales.get(id);
-    if (!existing) return undefined;
-
-    const updated: FlashSale = { ...existing, ...updateData };
-    this.flashSales.set(id, updated);
-    return updated;
+    const [updated] = await db
+      .update(flashSales)
+      .set(updateData)
+      .where(eq(flashSales.id, id))
+      .returning();
+    return updated || undefined;
   }
 
   async deleteFlashSale(id: string): Promise<boolean> {
-    return this.flashSales.delete(id);
+    const result = await db.delete(flashSales).where(eq(flashSales.id, id));
+    return (result.rowCount ?? 0) > 0;
   }
 
   // Settings operations
   async getSetting(key: string): Promise<Setting | undefined> {
-    return this.settings.get(key);
+    const [setting] = await db.select().from(settings).where(eq(settings.key, key));
+    return setting || undefined;
   }
 
   async setSetting(insertSetting: InsertSetting): Promise<Setting> {
-    const id = randomUUID();
-    const setting: Setting = {
-      ...insertSetting,
-      id,
-    };
-    this.settings.set(insertSetting.key, setting);
+    const [setting] = await db
+      .insert(settings)
+      .values(insertSetting)
+      .onConflictDoUpdate({
+        target: settings.key,
+        set: { value: insertSetting.value },
+      })
+      .returning();
     return setting;
   }
 
   async getSettings(): Promise<Setting[]> {
-    return Array.from(this.settings.values());
+    return await db.select().from(settings);
   }
 }
 
-export const storage = new MemStorage();
+export const storage = new DatabaseStorage();
