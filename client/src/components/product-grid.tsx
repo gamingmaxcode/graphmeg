@@ -2,13 +2,7 @@ import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import ProductCard from "@/components/product-card";
-import type { Product } from "@shared/schema";
-
-const categories = [
-  { id: "all", name: "Semua Layanan" },
-  { id: "design", name: "Jasa Desain Grafis" },
-  { id: "printing", name: "Jasa Percetakan" },
-];
+import type { Product, Category } from "@shared/schema";
 
 export default function ProductGrid() {
   const [selectedCategory, setSelectedCategory] = useState("all");
@@ -24,6 +18,10 @@ export default function ProductGrid() {
       }
       return response.json();
     }
+  });
+
+  const { data: categories } = useQuery<Category[]>({
+    queryKey: ["/api/categories"],
   });
 
   const handleLoadMore = () => {
@@ -43,20 +41,38 @@ export default function ProductGrid() {
         
         {/* Category Filters */}
         <div className="grid md:grid-cols-4 gap-6 mb-8">
-          {categories.map((category) => (
+          {/* All Categories Button */}
+          <Button
+            variant={selectedCategory === "all" ? "default" : "outline"}
+            className={`px-6 py-3 font-medium transition-colors ${
+              selectedCategory === "all"
+                ? "bg-brand-black text-brand-white hover:bg-gray-800"
+                : "bg-brand-white border-brand-border text-brand-text hover:bg-brand-black hover:text-brand-white"
+            }`}
+            onClick={() => {
+              setSelectedCategory("all");
+              setVisibleProducts(8);
+            }}
+            data-testid="button-category-all"
+          >
+            Semua Layanan
+          </Button>
+          
+          {/* Dynamic Categories */}
+          {categories?.map((category) => (
             <Button
               key={category.id}
-              variant={selectedCategory === category.id ? "default" : "outline"}
+              variant={selectedCategory === category.slug ? "default" : "outline"}
               className={`px-6 py-3 font-medium transition-colors ${
-                selectedCategory === category.id
+                selectedCategory === category.slug
                   ? "bg-brand-black text-brand-white hover:bg-gray-800"
                   : "bg-brand-white border-brand-border text-brand-text hover:bg-brand-black hover:text-brand-white"
               }`}
               onClick={() => {
-                setSelectedCategory(category.id);
+                setSelectedCategory(category.slug);
                 setVisibleProducts(8);
               }}
-              data-testid={`button-category-${category.id}`}
+              data-testid={`button-category-${category.slug}`}
             >
               {category.name}
             </Button>

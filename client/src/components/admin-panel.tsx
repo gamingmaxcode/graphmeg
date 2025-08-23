@@ -11,7 +11,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
 import { ObjectUploader } from "./ObjectUploader";
-import type { Product, InsertProduct, FlashSale } from "@shared/schema";
+import type { Product, InsertProduct, FlashSale, Category, InsertCategory } from "@shared/schema";
 import type { UploadResult } from "@uppy/core";
 
 export default function AdminPanel() {
@@ -19,6 +19,8 @@ export default function AdminPanel() {
   const [showProductModal, setShowProductModal] = useState(false);
   const [editingProduct, setEditingProduct] = useState<Product | null>(null);
   const [showFlashSaleModal, setShowFlashSaleModal] = useState(false);
+  const [showCategoryModal, setShowCategoryModal] = useState(false);
+  const [editingCategory, setEditingCategory] = useState<Category | null>(null);
   const [uploadedImageUrl, setUploadedImageUrl] = useState<string>("");
   
   const { toast } = useToast();
@@ -30,6 +32,10 @@ export default function AdminPanel() {
 
   const { data: flashSales } = useQuery<FlashSale[]>({
     queryKey: ["/api/flash-sales"],
+  });
+
+  const { data: categories } = useQuery<Category[]>({
+    queryKey: ["/api/categories"],
   });
 
   const createProductMutation = useMutation({
@@ -74,6 +80,49 @@ export default function AdminPanel() {
     },
     onError: () => {
       toast({ title: "Failed to delete product", variant: "destructive" });
+    },
+  });
+
+  const createCategoryMutation = useMutation({
+    mutationFn: async (data: InsertCategory) => {
+      return apiRequest("POST", "/api/categories", data);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/categories"] });
+      setShowCategoryModal(false);
+      setEditingCategory(null);
+      toast({ title: "Kategori berhasil dibuat" });
+    },
+    onError: () => {
+      toast({ title: "Gagal membuat kategori", variant: "destructive" });
+    },
+  });
+
+  const updateCategoryMutation = useMutation({
+    mutationFn: async ({ id, data }: { id: string; data: Partial<InsertCategory> }) => {
+      return apiRequest("PUT", `/api/categories/${id}`, data);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/categories"] });
+      setShowCategoryModal(false);
+      setEditingCategory(null);
+      toast({ title: "Kategori berhasil diupdate" });
+    },
+    onError: () => {
+      toast({ title: "Gagal mengupdate kategori", variant: "destructive" });
+    },
+  });
+
+  const deleteCategoryMutation = useMutation({
+    mutationFn: async (id: string) => {
+      return apiRequest("DELETE", `/api/categories/${id}`);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/categories"] });
+      toast({ title: "Kategori berhasil dihapus" });
+    },
+    onError: () => {
+      toast({ title: "Gagal menghapus kategori", variant: "destructive" });
     },
   });
 
@@ -174,10 +223,36 @@ export default function AdminPanel() {
     }
   };
 
+  const handleCategorySubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const formData = new FormData(e.currentTarget);
+    
+    const categoryData: InsertCategory = {
+      name: formData.get("name") as string,
+      slug: formData.get("slug") as string,
+      description: formData.get("description") as string || null,
+      sortOrder: parseInt(formData.get("sortOrder") as string) || 0,
+      isActive: true,
+    };
+
+    if (editingCategory) {
+      updateCategoryMutation.mutate({ id: editingCategory.id, data: categoryData });
+    } else {
+      createCategoryMutation.mutate(categoryData);
+    }
+  };
+
+  const handleDeleteCategory = (id: string) => {
+    if (confirm("Apakah Anda yakin ingin menghapus kategori ini? Produk dalam kategori ini masih akan tersimpan.")) {
+      deleteCategoryMutation.mutate(id);
+    }
+  };
+
   const formatPrice = (price: number) => `Rp ${price.toLocaleString('id-ID')}`;
 
   const tabs = [
     { id: "products", name: "Produk" },
+    { id: "categories", name: "Kategori" },
     { id: "flash-sales", name: "Flash Sales" },
     { id: "content", name: "Konten" },
     { id: "social", name: "Media Sosial" },
@@ -267,6 +342,71 @@ export default function AdminPanel() {
                         onClick={() => handleDeleteProduct(product.id)}
                         className="text-red-500 hover:text-red-700"
                         data-testid={`button-delete-product-${product.id}`}
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </Button>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Categories Tab */}
+      {activeTab === "categories" && (
+        <div>
+          <div className="flex justify-between items-center mb-6">
+            <h2 className="text-xl font-semibold text-brand-black">Kategori</h2>
+            <Button
+              onClick={() => {
+                setEditingCategory(null);
+                setShowCategoryModal(true);
+              }}
+              className="bg-brand-black text-brand-white hover:bg-gray-800"
+              data-testid="button-add-category"
+            >
+              <Plus className="w-4 h-4 mr-2" />
+              Tambah Kategori
+            </Button>
+          </div>
+
+          <div className="grid gap-4">
+            {categories?.map((category) => (
+              <Card key={category.id} data-testid={`card-admin-category-${category.id}`}>
+                <CardContent className="p-6">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <h3 className="font-medium text-brand-black" data-testid={`text-admin-category-name-${category.id}`}>
+                        {category.name}
+                      </h3>
+                      <p className="text-brand-grey text-sm">Slug: {category.slug}</p>
+                      {category.description && (
+                        <p className="text-brand-grey text-sm">{category.description}</p>
+                      )}
+                      <span className="text-xs bg-brand-bg px-2 py-1 rounded">
+                        Urutan: {category.sortOrder}
+                      </span>
+                    </div>
+                    <div className="flex space-x-2">
+                      <Button
+                        variant="outline"
+                        size="icon"
+                        onClick={() => {
+                          setEditingCategory(category);
+                          setShowCategoryModal(true);
+                        }}
+                        data-testid={`button-edit-category-${category.id}`}
+                      >
+                        <Edit className="w-4 h-4" />
+                      </Button>
+                      <Button
+                        variant="outline"
+                        size="icon"
+                        onClick={() => handleDeleteCategory(category.id)}
+                        className="text-red-500 hover:text-red-700"
+                        data-testid={`button-delete-category-${category.id}`}
                       >
                         <Trash2 className="w-4 h-4" />
                       </Button>
@@ -617,8 +757,11 @@ export default function AdminPanel() {
                     <SelectValue placeholder="Pilih kategori" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="design">Jasa Desain Grafis</SelectItem>
-                    <SelectItem value="printing">Jasa Percetakan</SelectItem>
+                    {categories?.map((category) => (
+                      <SelectItem key={category.id} value={category.slug}>
+                        {category.name}
+                      </SelectItem>
+                    ))}
                   </SelectContent>
                 </Select>
               </div>
@@ -716,6 +859,94 @@ export default function AdminPanel() {
           </form>
         </DialogContent>
       </Dialog>
+
+      {/* Category Modal */}
+      {showCategoryModal && (
+        <Dialog open={showCategoryModal} onOpenChange={setShowCategoryModal}>
+          <DialogContent className="max-w-md">
+            <DialogHeader>
+              <DialogTitle>
+                {editingCategory ? "Edit Kategori" : "Tambah Kategori Baru"}
+              </DialogTitle>
+            </DialogHeader>
+            
+            <form onSubmit={handleCategorySubmit} className="space-y-4">
+              <div>
+                <Label htmlFor="categoryName">Nama Kategori</Label>
+                <Input
+                  id="categoryName"
+                  name="name"
+                  defaultValue={editingCategory?.name}
+                  required
+                  placeholder="Jasa Desain Grafis"
+                  data-testid="input-category-name"
+                />
+              </div>
+              
+              <div>
+                <Label htmlFor="categorySlug">Slug</Label>
+                <Input
+                  id="categorySlug"
+                  name="slug"
+                  defaultValue={editingCategory?.slug}
+                  required
+                  placeholder="design"
+                  data-testid="input-category-slug"
+                />
+                <p className="text-xs text-brand-grey mt-1">
+                  Slug digunakan dalam URL (contoh: design, printing)
+                </p>
+              </div>
+              
+              <div>
+                <Label htmlFor="categoryDescription">Deskripsi (opsional)</Label>
+                <Textarea
+                  id="categoryDescription"
+                  name="description"
+                  defaultValue={editingCategory?.description || ""}
+                  placeholder="Deskripsi singkat tentang kategori"
+                  data-testid="input-category-description"
+                />
+              </div>
+              
+              <div>
+                <Label htmlFor="categorySortOrder">Urutan Tampil</Label>
+                <Input
+                  id="categorySortOrder"
+                  name="sortOrder"
+                  type="number"
+                  min="0"
+                  defaultValue={editingCategory?.sortOrder ?? 0}
+                  required
+                  data-testid="input-category-sort-order"
+                />
+                <p className="text-xs text-brand-grey mt-1">
+                  Angka kecil akan tampil lebih dulu
+                </p>
+              </div>
+              
+              <div className="flex justify-end space-x-2 pt-4">
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={() => setShowCategoryModal(false)}
+                  data-testid="button-cancel-category"
+                >
+                  Batal
+                </Button>
+                <Button
+                  type="submit"
+                  className="bg-brand-black text-brand-white hover:bg-gray-800"
+                  disabled={createCategoryMutation.isPending || updateCategoryMutation.isPending}
+                  data-testid="button-save-category"
+                >
+                  {editingCategory ? "Update" : "Simpan"}
+                </Button>
+              </div>
+            </form>
+          </DialogContent>
+        </Dialog>
+      )}
     </div>
   );
 }

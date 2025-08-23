@@ -1,82 +1,94 @@
--- Graphmeg Database Schema
--- PostgreSQL Database untuk Aplikasi E-commerce Graphmeg
+-- Database schema for Graphmeg website
+-- This file contains the complete database structure for cPanel hosting
 
--- Enable UUID extension
-CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
+-- Create categories table
+CREATE TABLE IF NOT EXISTS categories (
+    id VARCHAR PRIMARY KEY DEFAULT gen_random_uuid(),
+    name TEXT NOT NULL,
+    slug TEXT NOT NULL UNIQUE,
+    description TEXT,
+    is_active BOOLEAN DEFAULT true,
+    sort_order INTEGER DEFAULT 0,
+    created_at TIMESTAMP DEFAULT NOW()
+);
 
--- Table: products
+-- Create products table
 CREATE TABLE IF NOT EXISTS products (
     id VARCHAR PRIMARY KEY DEFAULT gen_random_uuid(),
     name TEXT NOT NULL,
     description TEXT NOT NULL,
-    price INTEGER NOT NULL, -- harga dalam rupiah (integer)
-    sale_price INTEGER, -- harga sale dalam rupiah (integer)
+    price INTEGER NOT NULL, -- price in cents
+    sale_price INTEGER, -- sale price in cents
     category TEXT NOT NULL,
-    images TEXT[] NOT NULL, -- array untuk multiple images
+    images TEXT[] NOT NULL,
     is_new BOOLEAN DEFAULT true,
     is_active BOOLEAN DEFAULT true,
     whatsapp_number TEXT,
     shopee_link TEXT,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    created_at TIMESTAMP DEFAULT NOW()
 );
 
--- Table: flash_sales
+-- Create flash_sales table
 CREATE TABLE IF NOT EXISTS flash_sales (
     id VARCHAR PRIMARY KEY DEFAULT gen_random_uuid(),
-    product_id VARCHAR NOT NULL REFERENCES products(id) ON DELETE CASCADE,
+    product_id VARCHAR NOT NULL REFERENCES products(id),
     discount_percentage INTEGER NOT NULL,
     end_date TIMESTAMP NOT NULL,
     is_active BOOLEAN DEFAULT true
 );
 
--- Table: settings
+-- Create settings table
 CREATE TABLE IF NOT EXISTS settings (
     id VARCHAR PRIMARY KEY DEFAULT gen_random_uuid(),
     key TEXT NOT NULL UNIQUE,
     value TEXT NOT NULL
 );
 
--- Table: sessions (untuk auth session jika menggunakan Replit Auth)
-CREATE TABLE IF NOT EXISTS sessions (
-    sid VARCHAR PRIMARY KEY,
-    sess JSONB NOT NULL,
-    expire TIMESTAMP NOT NULL
-);
+-- Insert default categories
+INSERT INTO categories (name, slug, description, sort_order) VALUES
+('Jasa Desain Grafis', 'design', 'Layanan desain grafis profesional untuk kebutuhan bisnis Anda', 1),
+('Jasa Percetakan', 'printing', 'Layanan percetakan berkualitas tinggi untuk materi promosi bisnis', 2),
+('Jasa Branding', 'branding', 'Layanan branding lengkap untuk identitas bisnis yang kuat', 3),
+('Digital Marketing', 'digital-marketing', 'Layanan pemasaran digital untuk meningkatkan reach bisnis online', 4)
+ON CONFLICT (slug) DO NOTHING;
 
--- Create indexes untuk performance
-CREATE INDEX IF NOT EXISTS idx_products_category ON products(category);
-CREATE INDEX IF NOT EXISTS idx_products_is_active ON products(is_active);
-CREATE INDEX IF NOT EXISTS idx_flash_sales_product_id ON flash_sales(product_id);
-CREATE INDEX IF NOT EXISTS idx_flash_sales_end_date ON flash_sales(end_date);
-CREATE INDEX IF NOT EXISTS idx_flash_sales_is_active ON flash_sales(is_active);
-CREATE INDEX IF NOT EXISTS idx_settings_key ON settings(key);
-CREATE INDEX IF NOT EXISTS idx_sessions_expire ON sessions(expire);
+-- Insert sample products
+INSERT INTO products (name, description, price, category, images, whatsapp_number, shopee_link) VALUES
+('Desain Logo Profesional', 'Desain logo unik dan profesional untuk brand Anda dengan revisi unlimited hingga puas', 15000000, 'design', ARRAY['/placeholder-logo.jpg'], '+6281347777683', 'https://shopee.co.id/graphmeg'),
+('Desain Poster Event', 'Desain poster menarik untuk event, promosi, atau pengumuman dengan kualitas print-ready', 7500000, 'design', ARRAY['/placeholder-poster.jpg'], '+6281347777683', 'https://shopee.co.id/graphmeg'),
+('Cetak Banner Outdoor', 'Cetak banner outdoor berkualitas tinggi tahan cuaca untuk promosi bisnis Anda', 12000000, 'printing', ARRAY['/placeholder-banner.jpg'], '+6281347777683', 'https://shopee.co.id/graphmeg'),
+('Cetak Brosur Premium', 'Cetak brosur dengan bahan premium, finishing glossy/doff, cocok untuk promosi produk', 5000000, 'printing', ARRAY['/placeholder-brochure.jpg'], '+6281347777683', 'https://shopee.co.id/graphmeg'),
+('Paket Branding Lengkap', 'Paket lengkap branding bisnis meliputi logo, kartu nama, kop surat, dan brand guideline', 50000000, 'branding', ARRAY['/placeholder-branding.jpg'], '+6281347777683', 'https://shopee.co.id/graphmeg'),
+('Manajemen Media Sosial', 'Layanan manajemen konten media sosial bulanan untuk Instagram, Facebook, dan TikTok', 300000000, 'digital-marketing', ARRAY['/placeholder-social.jpg'], '+6281347777683', 'https://shopee.co.id/graphmeg')
+ON CONFLICT (id) DO NOTHING;
 
--- Insert data sample (opsional - bisa dihapus jika tidak diperlukan)
-INSERT INTO products (name, description, price, sale_price, category, images, is_new, is_active, whatsapp_number, shopee_link) VALUES
-('Desain Logo Profesional', 'Menciptakan identitas brand yang kuat dengan desain logo yang memorable dan profesional. Termasuk 3 konsep desain dan revisi unlimited.', 750000, NULL, 'design', ARRAY['https://images.unsplash.com/photo-1626785774573-4b799315345d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=800', 'https://images.unsplash.com/photo-1611224923853-80b023f02d71?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=800'], true, true, '6281347777683', 'https://shopee.co.id/graphmeg.co'),
-('Cetak Brosur A4', 'Cetak brosur berkualitas tinggi dengan kertas premium 230gsm. Minimal order 100 lembar, warna full color.', 350000, NULL, 'printing', ARRAY['https://images.unsplash.com/photo-1586953208448-b95a79798f07?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=800'], true, true, '6281347777683', 'https://shopee.co.id/graphmeg.co'),
-('Desain Poster Event', 'Desain poster yang eye-catching untuk event, konser, atau promosi bisnis Anda. Siap cetak dalam berbagai ukuran.', 450000, NULL, 'design', ARRAY['https://images.unsplash.com/photo-1611224923853-80b023f02d71?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=800'], true, true, '6281347777683', 'https://shopee.co.id/graphmeg.co'),
-('Cetak Banner Outdoor', 'Cetak banner outdoor tahan cuaca dengan bahan flexi premium. Ukuran custom sesuai kebutuhan, cocok untuk promosi bisnis.', 125000, NULL, 'printing', ARRAY['https://images.unsplash.com/photo-1581833971358-2c8b550f87b3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=800'], true, true, '6281347777683', 'https://shopee.co.id/graphmeg.co'),
-('Paket Branding Lengkap', 'Paket lengkap untuk membangun identitas brand bisnis Anda. Termasuk logo, kartu nama, kop surat, dan brand guideline.', 2500000, NULL, 'design', ARRAY['https://images.unsplash.com/photo-1626785774573-4b799315345d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=800'], true, true, '6281347777683', 'https://shopee.co.id/graphmeg.co'),
-('Cetak Kartu Nama Premium', 'Kartu nama eksklusif dengan finishing premium. Pilihan kertas art paper, linen, atau laminasi doff. Minimal 1 box (100 pcs).', 150000, NULL, 'printing', ARRAY['https://images.unsplash.com/photo-1586953208448-b95a79798f07?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=800'], true, true, '6281347777683', 'https://shopee.co.id/graphmeg.co'),
-('Desain Feed Instagram', 'Paket desain feed Instagram yang konsisten dan menarik untuk meningkatkan engagement followers Anda. 9 design template.', 650000, NULL, 'design', ARRAY['https://images.unsplash.com/photo-1611224923853-80b023f02d71?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=800'], true, true, '6281347777683', 'https://shopee.co.id/graphmeg.co'),
-('Cetak Stiker Custom', 'Cetak stiker vinyl dengan cutting custom sesuai desain Anda. Waterproof dan tahan lama, cocok untuk branding atau dekorasi.', 75000, NULL, 'printing', ARRAY['https://images.unsplash.com/photo-1581833971358-2c8b550f87b3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=800'], true, true, '6281347777683', 'https://shopee.co.id/graphmeg.co')
-ON CONFLICT DO NOTHING;
-
--- Insert flash sale sample
-INSERT INTO flash_sales (product_id, discount_percentage, end_date, is_active) 
-SELECT id, 25, CURRENT_TIMESTAMP + INTERVAL '30 days', true 
+-- Insert sample flash sale
+INSERT INTO flash_sales (product_id, discount_percentage, end_date) 
+SELECT id, 20, NOW() + INTERVAL '7 days' 
 FROM products 
-WHERE name = 'Desain Logo Profesional'
-ON CONFLICT DO NOTHING;
+WHERE name = 'Desain Logo Profesional' 
+AND NOT EXISTS (SELECT 1 FROM flash_sales WHERE product_id = products.id);
 
--- Insert settings
-INSERT INTO settings (key, value) VALUES
-('site_title', 'Graphmeg'),
-('site_tagline', 'Make your ideas become true'),
-('contact_whatsapp', '6281347777683'),
-('contact_email', 'info@graphmeg.co'),
-('instagram_url', 'https://instagram.com/graphmeg.co'),
-('shopee_url', 'https://shopee.co.id/graphmeg.co')
-ON CONFLICT (key) DO NOTHING;
+-- Create indexes for better performance
+CREATE INDEX IF NOT EXISTS idx_products_category ON products(category);
+CREATE INDEX IF NOT EXISTS idx_products_active ON products(is_active);
+CREATE INDEX IF NOT EXISTS idx_categories_active ON categories(is_active);
+CREATE INDEX IF NOT EXISTS idx_categories_sort ON categories(sort_order);
+CREATE INDEX IF NOT EXISTS idx_flash_sales_active ON flash_sales(is_active);
+CREATE INDEX IF NOT EXISTS idx_flash_sales_end_date ON flash_sales(end_date);
+
+-- Add comments for documentation
+COMMENT ON TABLE categories IS 'Product categories managed by admin';
+COMMENT ON TABLE products IS 'Main products/services offered by Graphmeg';
+COMMENT ON TABLE flash_sales IS 'Time-limited promotional sales';
+COMMENT ON TABLE settings IS 'Application configuration settings';
+
+COMMENT ON COLUMN products.price IS 'Price in Indonesian Rupiah cents (100 = Rp 1)';
+COMMENT ON COLUMN products.sale_price IS 'Discounted price in Indonesian Rupiah cents';
+COMMENT ON COLUMN products.images IS 'Array of image URLs or paths';
+COMMENT ON COLUMN categories.slug IS 'URL-friendly identifier for categories';
+COMMENT ON COLUMN categories.sort_order IS 'Display order (lower numbers appear first)';
+
+-- Grant necessary permissions (adjust as needed for your hosting environment)
+-- GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA public TO your_database_user;
+-- GRANT ALL PRIVILEGES ON ALL SEQUENCES IN SCHEMA public TO your_database_user;
