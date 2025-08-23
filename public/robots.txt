@@ -1,0 +1,72 @@
+# Robots.txt for Graphmeg
+# https://graphmeg.co/robots.txt
+
+User-agent: *
+Allow: /
+
+# Allow all search engines to crawl the website
+Allow: /about
+Allow: /contact
+Allow: /faq
+Allow: /shipping
+Allow: /design
+Allow: /printing
+Allow: /branding
+Allow: /digital-marketing
+Allow: /product/*
+
+# Disallow admin and private areas
+Disallow: /admin
+Disallow: /api/
+Disallow: /*.json$
+Disallow: /*.xml$
+
+# Block access to system files
+Disallow: /server/
+Disallow: /dist/
+Disallow: /.env
+Disallow: /database.sql
+
+# Allow access to important files
+Allow: /sitemap.xml
+Allow: /robots.txt
+Allow: /favicon.ico
+Allow: /*.css
+Allow: /*.js
+Allow: /*.png
+Allow: /*.jpg
+Allow: /*.jpeg
+Allow: /*.gif
+Allow: /*.webp
+Allow: /*.svg
+
+# Crawl delay for politeness
+Crawl-delay: 1
+
+# Sitemap location
+Sitemap: https://graphmeg.co/sitemap.xml
+
+# Popular search engines
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Slurp
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
+User-agent: Baiduspider
+Allow: /
+
+User-agent: YandexBot
+Allow: /
+
+User-agent: facebookexternalhit
+Allow: /
+
+User-agent: Twitterbot
+Allow: /

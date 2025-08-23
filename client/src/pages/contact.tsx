@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import Footer from "@/components/footer";
+import SEOHead from "@/components/seo-head";
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -27,8 +28,34 @@ export default function Contact() {
     window.open(`https://wa.me/6281347777683?text=${whatsappMessage}`, '_blank');
   };
 
+  const structured_data = {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    "name": "Kontak Graphmeg",
+    "description": "Hubungi kami untuk konsultasi gratis tentang kebutuhan desain grafis dan percetakan Anda.",
+    "mainEntity": {
+      "@type": "LocalBusiness",
+      "name": "Graphmeg",
+      "telephone": "+6281347777683",
+      "url": "https://graphmeg.co",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+6281347777683",
+        "contactType": "customer service",
+        "availableLanguage": "Indonesian"
+      }
+    }
+  };
+
   return (
     <div className="min-h-screen bg-brand-white">
+      <SEOHead
+        title="Kontak Kami - Graphmeg | Konsultasi Gratis Desain dan Percetakan"
+        description="Hubungi Graphmeg untuk konsultasi gratis tentang kebutuhan desain grafis dan percetakan Anda. Tim profesional kami siap membantu mewujudkan ide kreatif bisnis."
+        keywords="kontak graphmeg, konsultasi desain, hubungi graphmeg, whatsapp graphmeg, customer service"
+        url="https://graphmeg.co/contact"
+        structured_data={structured_data}
+      />
       {/* Header */}
       <div className="bg-brand-white py-16">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">

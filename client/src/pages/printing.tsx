@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import Footer from "@/components/footer";
+import SEOHead from "@/components/seo-head";
 import type { Product } from "@shared/schema";
 
 export default function Printing() {
@@ -49,8 +50,29 @@ export default function Printing() {
     }
   };
 
+  const structured_data = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Jasa Percetakan Berkualitas Tinggi",
+    "description": "Layanan percetakan professional untuk brosur, banner, kartu nama, stiker dan materi promosi bisnis lainnya.",
+    "provider": {
+      "@type": "LocalBusiness",
+      "name": "Graphmeg",
+      "url": "https://graphmeg.co"
+    },
+    "areaServed": "Indonesia",
+    "serviceType": "Printing Services"
+  };
+
   return (
     <div className="min-h-screen bg-brand-white">
+      <SEOHead
+        title="Jasa Percetakan Berkualitas Tinggi - Brosur, Banner, Kartu Nama | Graphmeg"
+        description="Layanan percetakan profesional dengan bahan premium. Cetak brosur, banner, kartu nama, stiker dan materi promosi lainnya dengan kualitas terbaik."
+        keywords="jasa percetakan, cetak brosur, banner printing, kartu nama, stiker custom, percetakan digital indonesia"
+        url="https://graphmeg.co/printing"
+        structured_data={structured_data}
+      />
       {/* Header */}
       <div className="bg-brand-white py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

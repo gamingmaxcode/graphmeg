@@ -241,6 +241,122 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // SEO Routes - Dynamic Sitemap
+  app.get("/sitemap.xml", async (req, res) => {
+    try {
+      const products = await storage.getProducts();
+      const currentDate = new Date().toISOString().split('T')[0];
+      
+      let sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" 
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  
+  <!-- Homepage -->
+  <url>
+    <loc>https://graphmeg.co/</loc>
+    <lastmod>${currentDate}</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+
+  <!-- About Page -->
+  <url>
+    <loc>https://graphmeg.co/about</loc>
+    <lastmod>${currentDate}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Contact Page -->
+  <url>
+    <loc>https://graphmeg.co/contact</loc>
+    <lastmod>${currentDate}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- FAQ Page -->
+  <url>
+    <loc>https://graphmeg.co/faq</loc>
+    <lastmod>${currentDate}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- Shipping Info -->
+  <url>
+    <loc>https://graphmeg.co/shipping</loc>
+    <lastmod>${currentDate}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <!-- Service Categories -->
+  <url>
+    <loc>https://graphmeg.co/design</loc>
+    <lastmod>${currentDate}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <url>
+    <loc>https://graphmeg.co/printing</loc>
+    <lastmod>${currentDate}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <url>
+    <loc>https://graphmeg.co/branding</loc>
+    <lastmod>${currentDate}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <url>
+    <loc>https://graphmeg.co/digital-marketing</loc>
+    <lastmod>${currentDate}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+`;
+
+      // Add dynamic product URLs
+      products.forEach(product => {
+        const productDate = product.createdAt ? new Date(product.createdAt).toISOString().split('T')[0] : currentDate;
+        sitemap += `
+  <!-- Product: ${product.name} -->
+  <url>
+    <loc>https://graphmeg.co/product/${product.id}</loc>
+    <lastmod>${productDate}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>`;
+        
+        if (product.images && product.images.length > 0) {
+          const imageUrl = product.images[0].startsWith('http') ? product.images[0] : `https://graphmeg.co${product.images[0]}`;
+          sitemap += `
+    <image:image>
+      <image:loc>${imageUrl}</image:loc>
+      <image:title>${product.name}</image:title>
+      <image:caption>${product.description.substring(0, 100)}...</image:caption>
+    </image:image>`;
+        }
+        
+        sitemap += `
+  </url>`;
+      });
+
+      sitemap += `
+</urlset>`;
+
+      res.set('Content-Type', 'application/xml');
+      res.send(sitemap);
+    } catch (error) {
+      console.error("Error generating sitemap:", error);
+      res.status(500).send("Error generating sitemap");
+    }
+  });
+
   const httpServer = createServer(app);
   return httpServer;
 }

@@ -5,6 +5,7 @@ import { useState } from "react";
 import { Link } from "wouter";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
+import SEOHead from "@/components/seo-head";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import type { Product } from "@shared/schema";

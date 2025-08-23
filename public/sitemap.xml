@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" 
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+        xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
+  
+  <!-- Homepage -->
+  <url>
+    <loc>https://graphmeg.co/</loc>
+    <lastmod>2025-08-23</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://graphmeg.co/og-image.jpg</image:loc>
+      <image:title>Graphmeg - Jasa Desain Grafis dan Percetakan</image:title>
+      <image:caption>Layanan desain grafis dan percetakan profesional</image:caption>
+    </image:image>
+  </url>
+
+  <!-- About Page -->
+  <url>
+    <loc>https://graphmeg.co/about</loc>
+    <lastmod>2025-08-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Contact Page -->
+  <url>
+    <loc>https://graphmeg.co/contact</loc>
+    <lastmod>2025-08-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- FAQ Page -->
+  <url>
+    <loc>https://graphmeg.co/faq</loc>
+    <lastmod>2025-08-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- Shipping Info -->
+  <url>
+    <loc>https://graphmeg.co/shipping</loc>
+    <lastmod>2025-08-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <!-- Service Categories -->
+  <url>
+    <loc>https://graphmeg.co/design</loc>
+    <lastmod>2025-08-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <url>
+    <loc>https://graphmeg.co/printing</loc>
+    <lastmod>2025-08-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <url>
+    <loc>https://graphmeg.co/branding</loc>
+    <lastmod>2025-08-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <url>
+    <loc>https://graphmeg.co/digital-marketing</loc>
+    <lastmod>2025-08-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- Product Pages -->
+  <url>
+    <loc>https://graphmeg.co/product/3b63ae39-c0d4-4a9c-ad9a-ecd585ec7a19</loc>
+    <lastmod>2025-08-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1626785774573-4b799315345d</image:loc>
+      <image:title>Desain Logo Profesional</image:title>
+      <image:caption>Menciptakan identitas brand yang kuat dengan desain logo memorable</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://graphmeg.co/product/d60c6ae2-77e2-4024-8c06-b0432dacf629</loc>
+    <lastmod>2025-08-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1586953208448-b95a79798f07</image:loc>
+      <image:title>Cetak Brosur A4</image:title>
+      <image:caption>Cetak brosur berkualitas tinggi dengan kertas premium</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://graphmeg.co/product/24563808-b45f-4f3a-9760-dfe5820eef12</loc>
+    <lastmod>2025-08-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1611224923853-80b023f02d71</image:loc>
+      <image:title>Desain Poster Event</image:title>
+      <image:caption>Desain poster yang eye-catching untuk event dan promosi</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://graphmeg.co/product/c570fc5e-0e07-4617-8d49-b197fe4a5935</loc>
+    <lastmod>2025-08-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1581833971358-2c8b550f87b3</image:loc>
+      <image:title>Cetak Banner Outdoor</image:title>
+      <image:caption>Banner outdoor tahan cuaca dengan bahan flexi premium</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://graphmeg.co/product/7c17b5f5-008d-42bf-b123-87a0de1c18ba</loc>
+    <lastmod>2025-08-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1626785774573-4b799315345d</image:loc>
+      <image:title>Paket Branding Lengkap</image:title>
+      <image:caption>Paket lengkap untuk membangun identitas brand bisnis</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://graphmeg.co/product/af6fbf2f-1229-4252-b575-61131c8426ea</loc>
+    <lastmod>2025-08-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1586953208448-b95a79798f07</image:loc>
+      <image:title>Cetak Kartu Nama Premium</image:title>
+      <image:caption>Kartu nama eksklusif dengan finishing premium</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://graphmeg.co/product/d381eadf-18cb-4547-941f-90a79e02eea2</loc>
+    <lastmod>2025-08-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1611224923853-80b023f02d71</image:loc>
+      <image:title>Desain Feed Instagram</image:title>
+      <image:caption>Paket desain feed Instagram yang konsisten dan menarik</image:caption>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://graphmeg.co/product/dd9deab8-d4c3-4327-baab-1ad89db816c4</loc>
+    <lastmod>2025-08-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1581833971358-2c8b550f87b3</image:loc>
+      <image:title>Cetak Stiker Custom</image:title>
+      <image:caption>Cetak stiker vinyl dengan cutting custom sesuai desain</image:caption>
+    </image:image>
+  </url>
+
+</urlset>

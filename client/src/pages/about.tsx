@@ -1,8 +1,29 @@
 import Footer from "@/components/footer";
+import SEOHead from "@/components/seo-head";
 
 export default function About() {
+  const structured_data = {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    "name": "Tentang Graphmeg",
+    "description": "Graphmeg adalah perusahaan jasa desain grafis dan percetakan profesional yang berkomitmen mewujudkan ide kreatif bisnis Anda.",
+    "mainEntity": {
+      "@type": "LocalBusiness",
+      "name": "Graphmeg",
+      "description": "Jasa desain grafis dan percetakan profesional",
+      "url": "https://graphmeg.co"
+    }
+  };
+
   return (
     <div className="min-h-screen bg-brand-white">
+      <SEOHead
+        title="Tentang Kami - Graphmeg | Jasa Desain Grafis dan Percetakan Profesional"
+        description="Graphmeg adalah perusahaan jasa desain grafis dan percetakan profesional yang berkomitmen mewujudkan ide kreatif bisnis Anda dengan tagline Make your ideas become true."
+        keywords="tentang graphmeg, profil perusahaan, jasa desain grafis indonesia, percetakan profesional"
+        url="https://graphmeg.co/about"
+        structured_data={structured_data}
+      />
       {/* Header */}
       <div className="bg-brand-white py-16">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">

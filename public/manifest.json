@@ -1,0 +1,58 @@
+{
+  "name": "Graphmeg - Jasa Desain Grafis dan Percetakan",
+  "short_name": "Graphmeg",
+  "description": "Jasa desain grafis dan percetakan profesional untuk kebutuhan bisnis Anda",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#000000",
+  "orientation": "portrait-primary",
+  "lang": "id",
+  "scope": "/",
+  "icons": [
+    {
+      "src": "/favicon-16x16.png",
+      "sizes": "16x16",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon-32x32.png", 
+      "sizes": "32x32",
+      "type": "image/png"
+    },
+    {
+      "src": "/android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "categories": ["business", "design", "productivity"],
+  "shortcuts": [
+    {
+      "name": "Jasa Desain",
+      "short_name": "Design",
+      "description": "Layanan desain grafis profesional",
+      "url": "/design",
+      "icons": [{ "src": "/favicon-192x192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Jasa Percetakan", 
+      "short_name": "Printing",
+      "description": "Layanan percetakan berkualitas tinggi",
+      "url": "/printing",
+      "icons": [{ "src": "/favicon-192x192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Kontak",
+      "short_name": "Contact",
+      "description": "Hubungi kami untuk konsultasi",
+      "url": "/contact",
+      "icons": [{ "src": "/favicon-192x192.png", "sizes": "192x192" }]
+    }
+  ]
+}

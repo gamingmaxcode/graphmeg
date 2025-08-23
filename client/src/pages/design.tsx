@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import Footer from "@/components/footer";
+import SEOHead from "@/components/seo-head";
 import type { Product } from "@shared/schema";
 
 export default function Design() {
@@ -49,8 +50,29 @@ export default function Design() {
     }
   };
 
+  const structured_data = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Jasa Desain Grafis Profesional",
+    "description": "Layanan desain grafis profesional termasuk logo, poster, branding, dan feed social media untuk kebutuhan bisnis Anda.",
+    "provider": {
+      "@type": "LocalBusiness",
+      "name": "Graphmeg",
+      "url": "https://graphmeg.co"
+    },
+    "areaServed": "Indonesia",
+    "serviceType": "Graphic Design Services"
+  };
+
   return (
     <div className="min-h-screen bg-brand-white">
+      <SEOHead
+        title="Jasa Desain Grafis Profesional - Logo, Poster, Branding | Graphmeg"
+        description="Layanan desain grafis profesional untuk bisnis Anda. Desain logo, poster, branding, dan konten social media dengan kualitas tinggi dan harga terjangkau."
+        keywords="jasa desain grafis, desain logo, poster design, branding, desain feed instagram, graphic design indonesia"
+        url="https://graphmeg.co/design"
+        structured_data={structured_data}
+      />
       {/* Header */}
       <div className="bg-brand-white py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
