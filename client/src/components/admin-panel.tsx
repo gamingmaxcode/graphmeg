@@ -21,7 +21,7 @@ export default function AdminPanel() {
   const [showFlashSaleModal, setShowFlashSaleModal] = useState(false);
   const [showCategoryModal, setShowCategoryModal] = useState(false);
   const [editingCategory, setEditingCategory] = useState<Category | null>(null);
-  const [uploadedImageUrl, setUploadedImageUrl] = useState<string>("");
+  const [uploadedImageUrls, setUploadedImageUrls] = useState<string[]>([]);
   
   const { toast } = useToast();
   const queryClient = useQueryClient();
@@ -46,7 +46,7 @@ export default function AdminPanel() {
       queryClient.invalidateQueries({ queryKey: ["/api/products"] });
       setShowProductModal(false);
       setEditingProduct(null);
-      setUploadedImageUrl(""); // Reset uploaded image state
+      setUploadedImageUrls([]); // Reset uploaded images state
       toast({ title: "Product created successfully" });
     },
     onError: () => {
@@ -62,7 +62,7 @@ export default function AdminPanel() {
       queryClient.invalidateQueries({ queryKey: ["/api/products"] });
       setShowProductModal(false);
       setEditingProduct(null);
-      setUploadedImageUrl(""); // Reset uploaded image state
+      setUploadedImageUrls([]); // Reset uploaded images state
       toast({ title: "Product updated successfully" });
     },
     onError: () => {
@@ -130,11 +130,12 @@ export default function AdminPanel() {
     e.preventDefault();
     const formData = new FormData(e.currentTarget);
     
-    const imageUrl = uploadedImageUrl || (editingProduct?.images[0] ?? "");
-    if (!imageUrl) {
+    // Use uploaded images or existing product images
+    const allImages = uploadedImageUrls.length > 0 ? uploadedImageUrls : (editingProduct?.images || []);
+    if (allImages.length === 0) {
       toast({ 
         title: "Error", 
-        description: "Harap upload gambar produk",
+        description: "Harap upload minimal satu gambar produk",
         variant: "destructive" 
       });
       return;
@@ -145,7 +146,7 @@ export default function AdminPanel() {
       description: formData.get("description") as string,
       price: parseInt(formData.get("price") as string), // Price in IDR
       category: formData.get("category") as string,
-      images: [imageUrl],
+      images: allImages,
       whatsappNumber: formData.get("whatsappNumber") as string,
       shopeeLink: formData.get("shopeeLink") as string,
       isNew: formData.get("isNew") === "on",
@@ -190,21 +191,27 @@ export default function AdminPanel() {
   const handleUploadComplete = async (result: UploadResult<Record<string, unknown>, Record<string, unknown>>) => {
     try {
       if (result.successful && result.successful.length > 0) {
-        const uploadedFile = result.successful[0];
-        const imageURL = uploadedFile.uploadURL;
+        const newImageUrls: string[] = [];
         
-        console.log("Upload complete, setting ACL for:", imageURL);
+        for (const uploadedFile of result.successful) {
+          const imageURL = uploadedFile.uploadURL;
+          
+          console.log("Upload complete, setting ACL for:", imageURL);
+          
+          // Set the ACL policy to make the image public
+          const response = await apiRequest("PUT", "/api/objects/set-public", { imageURL });
+          const data = await response.json();
+          
+          console.log("ACL response:", data);
+          newImageUrls.push(data.objectPath);
+        }
         
-        // Set the ACL policy to make the image public
-        const response = await apiRequest("PUT", "/api/objects/set-public", { imageURL });
-        const data = await response.json();
-        
-        console.log("ACL response:", data);
-        setUploadedImageUrl(data.objectPath);
+        // Add new images to existing ones
+        setUploadedImageUrls(prev => [...prev, ...newImageUrls]);
         
         toast({
           title: "Upload berhasil",
-          description: "Gambar berhasil diupload dan siap digunakan"
+          description: `${newImageUrls.length} gambar berhasil diupload dan siap digunakan`
         });
       }
     } catch (error) {
@@ -291,7 +298,7 @@ export default function AdminPanel() {
             <Button
               onClick={() => {
                 setEditingProduct(null);
-                setUploadedImageUrl("");
+                setUploadedImageUrls([]);
                 setShowProductModal(true);
               }}
               className="bg-brand-black text-brand-white hover:bg-gray-800"
@@ -329,7 +336,7 @@ export default function AdminPanel() {
                         size="icon"
                         onClick={() => {
                           setEditingProduct(product);
-                          setUploadedImageUrl("");
+                          setUploadedImageUrls([]);
                           setShowProductModal(true);
                         }}
                         data-testid={`button-edit-product-${product.id}`}
@@ -768,36 +775,61 @@ export default function AdminPanel() {
             </div>
             
             <div>
-              <Label>Gambar Produk</Label>
+              <Label>Gambar Produk (Maksimal 5 gambar)</Label>
               <div className="flex flex-col gap-4">
-                {(uploadedImageUrl || editingProduct?.images[0]) && (
-                  <div className="relative w-32 h-32 border border-brand-border rounded-lg overflow-hidden">
-                    <img
-                      src={uploadedImageUrl || editingProduct?.images[0]}
-                      alt="Preview"
-                      className="w-full h-full object-cover"
-                    />
-                    <Button
-                      type="button"
-                      variant="outline"
-                      size="icon"
-                      className="absolute top-1 right-1 w-6 h-6 bg-white"
-                      onClick={() => setUploadedImageUrl("")}
-                    >
-                      <X className="w-3 h-3" />
-                    </Button>
+                {/* Display existing and uploaded images */}
+                {(uploadedImageUrls.length > 0 || (editingProduct?.images && editingProduct.images.length > 0)) && (
+                  <div className="grid grid-cols-3 gap-3">
+                    {/* Show uploaded images first */}
+                    {uploadedImageUrls.map((imageUrl, index) => (
+                      <div key={`uploaded-${index}`} className="relative w-24 h-24 border border-brand-border rounded-lg overflow-hidden">
+                        <img
+                          src={imageUrl}
+                          alt={`Upload ${index + 1}`}
+                          className="w-full h-full object-cover"
+                        />
+                        <Button
+                          type="button"
+                          variant="outline"
+                          size="icon"
+                          className="absolute top-1 right-1 w-5 h-5 bg-white"
+                          onClick={() => setUploadedImageUrls(prev => prev.filter((_, i) => i !== index))}
+                        >
+                          <X className="w-3 h-3" />
+                        </Button>
+                      </div>
+                    ))}
+                    
+                    {/* Show existing product images if no new uploads */}
+                    {uploadedImageUrls.length === 0 && editingProduct?.images?.map((imageUrl, index) => (
+                      <div key={`existing-${index}`} className="relative w-24 h-24 border border-brand-border rounded-lg overflow-hidden">
+                        <img
+                          src={imageUrl}
+                          alt={`Existing ${index + 1}`}
+                          className="w-full h-full object-cover"
+                        />
+                        <span className="absolute top-1 left-1 bg-blue-500 text-white text-xs px-1 rounded">
+                          {index + 1}
+                        </span>
+                      </div>
+                    ))}
                   </div>
                 )}
+                
                 <ObjectUploader
-                  maxNumberOfFiles={1}
+                  maxNumberOfFiles={5}
                   maxFileSize={5 * 1024 * 1024} // 5MB
                   onGetUploadParameters={handleGetUploadParameters}
                   onComplete={handleUploadComplete}
                   buttonClassName="w-fit"
                 >
                   <Upload className="w-4 h-4 mr-2" />
-                  {uploadedImageUrl || editingProduct?.images[0] ? "Ganti Gambar" : "Upload Gambar"}
+                  Tambah Gambar
                 </ObjectUploader>
+                
+                <p className="text-xs text-brand-grey">
+                  Anda bisa upload hingga 5 gambar. Gambar pertama akan menjadi gambar utama produk.
+                </p>
               </div>
             </div>
             
