@@ -142,9 +142,14 @@ export default function AdminPanel() {
         const uploadedFile = result.successful[0];
         const imageURL = uploadedFile.uploadURL;
         
+        console.log("Upload complete, setting ACL for:", imageURL);
+        
         // Set the ACL policy to make the image public
-        const response = await apiRequest("PUT", "/api/objects/set-public", { imageURL }) as { objectPath: string };
-        setUploadedImageUrl(response.objectPath);
+        const response = await apiRequest("PUT", "/api/objects/set-public", { imageURL });
+        const data = await response.json();
+        
+        console.log("ACL response:", data);
+        setUploadedImageUrl(data.objectPath);
         
         toast({
           title: "Upload berhasil",
