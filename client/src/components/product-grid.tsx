@@ -16,6 +16,14 @@ export default function ProductGrid() {
 
   const { data: products, isLoading } = useQuery<Product[]>({
     queryKey: ["/api/products", selectedCategory],
+    queryFn: async () => {
+      const params = selectedCategory === "all" ? "" : `?category=${selectedCategory}`;
+      const response = await fetch(`/api/products${params}`);
+      if (!response.ok) {
+        throw new Error('Failed to fetch products');
+      }
+      return response.json();
+    }
   });
 
   const handleLoadMore = () => {
