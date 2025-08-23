@@ -155,7 +155,7 @@ export default function AdminPanel() {
   const formatPrice = (price: number) => `Rp ${price.toLocaleString('id-ID')}`;
 
   const tabs = [
-    { id: "products", name: "Layanan" },
+    { id: "products", name: "Produk" },
     { id: "flash-sales", name: "Flash Sales" },
     { id: "content", name: "Konten" },
     { id: "social", name: "Media Sosial" },
@@ -190,7 +190,7 @@ export default function AdminPanel() {
       {activeTab === "products" && (
         <div>
           <div className="flex justify-between items-center mb-6">
-            <h2 className="text-xl font-semibold text-brand-black">Layanan</h2>
+            <h2 className="text-xl font-semibold text-brand-black">Produk</h2>
             <Button
               onClick={() => {
                 setEditingProduct(null);
@@ -201,7 +201,7 @@ export default function AdminPanel() {
               data-testid="button-add-product"
             >
               <Plus className="w-4 h-4 mr-2" />
-              Tambah Layanan
+              Tambah Produk
             </Button>
           </div>
 
@@ -546,13 +546,13 @@ export default function AdminPanel() {
         <DialogContent className="max-w-2xl">
           <DialogHeader>
             <DialogTitle>
-              {editingProduct ? "Edit Layanan" : "Tambah Layanan Baru"}
+              {editingProduct ? "Edit Produk" : "Tambah Produk Baru"}
             </DialogTitle>
           </DialogHeader>
           
           <form onSubmit={handleProductSubmit} className="space-y-4">
             <div>
-              <Label htmlFor="name">Nama Layanan</Label>
+              <Label htmlFor="name">Nama Produk</Label>
               <Input
                 id="name"
                 name="name"
@@ -688,7 +688,7 @@ export default function AdminPanel() {
                 disabled={createProductMutation.isPending || updateProductMutation.isPending}
                 data-testid="button-save-product"
               >
-                {editingProduct ? "Perbarui" : "Buat"} Layanan
+                {editingProduct ? "Perbarui" : "Buat"} Produk
               </Button>
             </div>
           </form>
