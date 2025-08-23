@@ -96,22 +96,22 @@ export default function Footer() {
             <h5 className="font-medium text-brand-black mb-4">Layanan</h5>
             <ul className="space-y-2">
               <li>
-                <a href="#" className="text-brand-grey hover:text-brand-black transition-colors" data-testid="link-design">
+                <a href="/design" className="text-brand-grey hover:text-brand-black transition-colors" data-testid="link-design">
                   Desain Grafis
                 </a>
               </li>
               <li>
-                <a href="#" className="text-brand-grey hover:text-brand-black transition-colors" data-testid="link-printing">
+                <a href="/printing" className="text-brand-grey hover:text-brand-black transition-colors" data-testid="link-printing">
                   Percetakan
                 </a>
               </li>
               <li>
-                <a href="#" className="text-brand-grey hover:text-brand-black transition-colors" data-testid="link-branding">
+                <a href="/branding" className="text-brand-grey hover:text-brand-black transition-colors" data-testid="link-branding">
                   Branding
                 </a>
               </li>
               <li>
-                <a href="#" className="text-brand-grey hover:text-brand-black transition-colors" data-testid="link-digital">
+                <a href="/digital-marketing" className="text-brand-grey hover:text-brand-black transition-colors" data-testid="link-digital">
                   Digital Marketing
                 </a>
               </li>

@@ -10,6 +10,10 @@ import About from "@/pages/about";
 import Contact from "@/pages/contact";
 import FAQ from "@/pages/faq";
 import Shipping from "@/pages/shipping";
+import Design from "@/pages/design";
+import Printing from "@/pages/printing";
+import Branding from "@/pages/branding";
+import DigitalMarketing from "@/pages/digital-marketing";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -22,6 +26,10 @@ function Router() {
       <Route path="/contact" component={Contact} />
       <Route path="/faq" component={FAQ} />
       <Route path="/shipping" component={Shipping} />
+      <Route path="/design" component={Design} />
+      <Route path="/printing" component={Printing} />
+      <Route path="/branding" component={Branding} />
+      <Route path="/digital-marketing" component={DigitalMarketing} />
       <Route component={NotFound} />
     </Switch>
   );
