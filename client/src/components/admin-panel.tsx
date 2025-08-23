@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { Plus, Edit, Trash2, X } from "lucide-react";
+import { Plus, Edit, Trash2, X, Upload } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -10,13 +10,16 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
+import { ObjectUploader } from "./ObjectUploader";
 import type { Product, InsertProduct, FlashSale } from "@shared/schema";
+import type { UploadResult } from "@uppy/core";
 
 export default function AdminPanel() {
   const [activeTab, setActiveTab] = useState("products");
   const [showProductModal, setShowProductModal] = useState(false);
   const [editingProduct, setEditingProduct] = useState<Product | null>(null);
   const [showFlashSaleModal, setShowFlashSaleModal] = useState(false);
+  const [uploadedImageUrl, setUploadedImageUrl] = useState<string>("");
   
   const { toast } = useToast();
   const queryClient = useQueryClient();
@@ -76,12 +79,22 @@ export default function AdminPanel() {
     e.preventDefault();
     const formData = new FormData(e.currentTarget);
     
+    const imageUrl = uploadedImageUrl || (editingProduct?.images[0] ?? "");
+    if (!imageUrl) {
+      toast({ 
+        title: "Error", 
+        description: "Harap upload gambar produk",
+        variant: "destructive" 
+      });
+      return;
+    }
+    
     const productData: InsertProduct = {
       name: formData.get("name") as string,
       description: formData.get("description") as string,
       price: parseInt(formData.get("price") as string), // Price in IDR
       category: formData.get("category") as string,
-      images: [formData.get("image") as string].filter(Boolean),
+      images: [imageUrl],
       whatsappNumber: formData.get("whatsappNumber") as string,
       shopeeLink: formData.get("shopeeLink") as string,
       isNew: formData.get("isNew") === "on",
@@ -92,6 +105,44 @@ export default function AdminPanel() {
       updateProductMutation.mutate({ id: editingProduct.id, data: productData });
     } else {
       createProductMutation.mutate(productData);
+    }
+  };
+
+  const handleGetUploadParameters = async () => {
+    try {
+      const response = await apiRequest("POST", "/api/objects/upload") as { uploadURL: string };
+      return {
+        method: "PUT" as const,
+        url: response.uploadURL,
+      };
+    } catch (error) {
+      console.error("Error getting upload parameters:", error);
+      throw error;
+    }
+  };
+
+  const handleUploadComplete = async (result: UploadResult<Record<string, unknown>, Record<string, unknown>>) => {
+    try {
+      if (result.successful && result.successful.length > 0) {
+        const uploadedFile = result.successful[0];
+        const imageURL = uploadedFile.uploadURL;
+        
+        // Set the ACL policy to make the image public
+        const response = await apiRequest("PUT", "/api/objects/set-public", { imageURL }) as { objectPath: string };
+        setUploadedImageUrl(response.objectPath);
+        
+        toast({
+          title: "Upload berhasil",
+          description: "Gambar berhasil diupload dan siap digunakan"
+        });
+      }
+    } catch (error) {
+      console.error("Error processing upload:", error);
+      toast({
+        title: "Error",
+        description: "Gagal memproses upload gambar",
+        variant: "destructive"
+      });
     }
   };
 
@@ -143,6 +194,7 @@ export default function AdminPanel() {
             <Button
               onClick={() => {
                 setEditingProduct(null);
+                setUploadedImageUrl("");
                 setShowProductModal(true);
               }}
               className="bg-brand-black text-brand-white hover:bg-gray-800"
@@ -180,6 +232,7 @@ export default function AdminPanel() {
                         size="icon"
                         onClick={() => {
                           setEditingProduct(product);
+                          setUploadedImageUrl("");
                           setShowProductModal(true);
                         }}
                         data-testid={`button-edit-product-${product.id}`}
@@ -550,15 +603,37 @@ export default function AdminPanel() {
             </div>
             
             <div>
-              <Label htmlFor="image">URL Gambar</Label>
-              <Input
-                id="image"
-                name="image"
-                type="url"
-                defaultValue={editingProduct?.images[0]}
-                required
-                data-testid="input-product-image"
-              />
+              <Label>Gambar Produk</Label>
+              <div className="flex flex-col gap-4">
+                {(uploadedImageUrl || editingProduct?.images[0]) && (
+                  <div className="relative w-32 h-32 border border-brand-border rounded-lg overflow-hidden">
+                    <img
+                      src={uploadedImageUrl || editingProduct?.images[0]}
+                      alt="Preview"
+                      className="w-full h-full object-cover"
+                    />
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="icon"
+                      className="absolute top-1 right-1 w-6 h-6 bg-white"
+                      onClick={() => setUploadedImageUrl("")}
+                    >
+                      <X className="w-3 h-3" />
+                    </Button>
+                  </div>
+                )}
+                <ObjectUploader
+                  maxNumberOfFiles={1}
+                  maxFileSize={5 * 1024 * 1024} // 5MB
+                  onGetUploadParameters={handleGetUploadParameters}
+                  onComplete={handleUploadComplete}
+                  buttonClassName="w-fit"
+                >
+                  <Upload className="w-4 h-4 mr-2" />
+                  {uploadedImageUrl || editingProduct?.images[0] ? "Ganti Gambar" : "Upload Gambar"}
+                </ObjectUploader>
+              </div>
             </div>
             
             <div className="grid grid-cols-2 gap-4">
