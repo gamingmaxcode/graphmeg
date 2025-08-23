@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/button";
+import graphmegLogo from "@assets/GRAPHMEG_1755943427616.png";
 
 export default function Hero() {
   return (
@@ -31,8 +32,8 @@ export default function Hero() {
           </div>
           <div className="relative">
             <img 
-              src="https://images.unsplash.com/photo-1586953208448-b95a79798f07?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=600" 
-              alt="Modern minimalist workspace with laptop and accessories" 
+              src={graphmegLogo}
+              alt="GRAPHMEG - Make your ideas become true" 
               className="rounded-2xl shadow-lg w-full h-auto"
               data-testid="img-hero"
             />
