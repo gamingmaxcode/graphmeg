@@ -25,7 +25,7 @@ export default function AdminPanel() {
   const queryClient = useQueryClient();
 
   const { data: products } = useQuery<Product[]>({
-    queryKey: ["/api/products", "all"],
+    queryKey: ["/api/products"],
   });
 
   const { data: flashSales } = useQuery<FlashSale[]>({
@@ -40,6 +40,7 @@ export default function AdminPanel() {
       queryClient.invalidateQueries({ queryKey: ["/api/products"] });
       setShowProductModal(false);
       setEditingProduct(null);
+      setUploadedImageUrl(""); // Reset uploaded image state
       toast({ title: "Product created successfully" });
     },
     onError: () => {
@@ -55,6 +56,7 @@ export default function AdminPanel() {
       queryClient.invalidateQueries({ queryKey: ["/api/products"] });
       setShowProductModal(false);
       setEditingProduct(null);
+      setUploadedImageUrl(""); // Reset uploaded image state
       toast({ title: "Product updated successfully" });
     },
     onError: () => {
