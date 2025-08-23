@@ -253,6 +253,241 @@ export default function AdminPanel() {
         </div>
       )}
 
+      {/* Content Tab */}
+      {activeTab === "content" && (
+        <div>
+          <div className="mb-6">
+            <h2 className="text-xl font-semibold text-brand-black mb-4">Manajemen Konten</h2>
+            <p className="text-brand-grey">Kelola konten website, tagline, dan informasi perusahaan</p>
+          </div>
+
+          <div className="grid gap-6">
+            {/* Hero Section */}
+            <Card>
+              <CardHeader>
+                <CardTitle>Hero Section</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div>
+                  <Label htmlFor="hero-title">Judul Utama</Label>
+                  <Input
+                    id="hero-title"
+                    defaultValue="Make your ideas become true"
+                    data-testid="input-hero-title"
+                  />
+                </div>
+                <div>
+                  <Label htmlFor="hero-subtitle">Deskripsi</Label>
+                  <Textarea
+                    id="hero-subtitle"
+                    defaultValue="Layanan desain grafis dan percetakan profesional untuk mewujudkan visi kreatif bisnis Anda. Dari branding hingga material promosi berkualitas tinggi."
+                    rows={3}
+                    data-testid="input-hero-subtitle"
+                  />
+                </div>
+                <Button className="bg-brand-black text-brand-white hover:bg-gray-800">
+                  Simpan Perubahan
+                </Button>
+              </CardContent>
+            </Card>
+
+            {/* Company Info */}
+            <Card>
+              <CardHeader>
+                <CardTitle>Informasi Perusahaan</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div>
+                  <Label htmlFor="company-name">Nama Perusahaan</Label>
+                  <Input
+                    id="company-name"
+                    defaultValue="Graphmeg"
+                    data-testid="input-company-name"
+                  />
+                </div>
+                <div>
+                  <Label htmlFor="company-description">Deskripsi Perusahaan</Label>
+                  <Textarea
+                    id="company-description"
+                    defaultValue="Graphmeg adalah perusahaan jasa desain grafis dan percetakan profesional yang berkomitmen untuk mewujudkan ide kreatif bisnis Anda."
+                    rows={4}
+                    data-testid="input-company-description"
+                  />
+                </div>
+                <div className="grid grid-cols-2 gap-4">
+                  <div>
+                    <Label htmlFor="company-email">Email</Label>
+                    <Input
+                      id="company-email"
+                      type="email"
+                      placeholder="info@graphmeg.co"
+                      data-testid="input-company-email"
+                    />
+                  </div>
+                  <div>
+                    <Label htmlFor="company-phone">Telepon</Label>
+                    <Input
+                      id="company-phone"
+                      defaultValue="081347777683"
+                      data-testid="input-company-phone"
+                    />
+                  </div>
+                </div>
+                <Button className="bg-brand-black text-brand-white hover:bg-gray-800">
+                  Simpan Perubahan
+                </Button>
+              </CardContent>
+            </Card>
+
+            {/* FAQ Management */}
+            <Card>
+              <CardHeader>
+                <CardTitle>FAQ Management</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="flex justify-between items-center mb-4">
+                  <p className="text-brand-grey">Kelola pertanyaan yang sering diajukan</p>
+                  <Button
+                    variant="outline"
+                    className="border-brand-border text-brand-black hover:bg-gray-50"
+                  >
+                    <Plus className="w-4 h-4 mr-2" />
+                    Tambah FAQ
+                  </Button>
+                </div>
+                <div className="space-y-2">
+                  <div className="p-3 border border-brand-border rounded-lg flex justify-between items-center">
+                    <span className="text-sm">Layanan apa saja yang tersedia di Graphmeg?</span>
+                    <div className="flex space-x-2">
+                      <Button variant="outline" size="icon">
+                        <Edit className="w-4 h-4" />
+                      </Button>
+                      <Button variant="outline" size="icon" className="text-red-500">
+                        <Trash2 className="w-4 h-4" />
+                      </Button>
+                    </div>
+                  </div>
+                  <div className="p-3 border border-brand-border rounded-lg flex justify-between items-center">
+                    <span className="text-sm">Berapa lama waktu pengerjaan untuk desain logo?</span>
+                    <div className="flex space-x-2">
+                      <Button variant="outline" size="icon">
+                        <Edit className="w-4 h-4" />
+                      </Button>
+                      <Button variant="outline" size="icon" className="text-red-500">
+                        <Trash2 className="w-4 h-4" />
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      )}
+
+      {/* Social Media Tab */}
+      {activeTab === "social" && (
+        <div>
+          <div className="mb-6">
+            <h2 className="text-xl font-semibold text-brand-black mb-4">Media Sosial</h2>
+            <p className="text-brand-grey">Kelola link dan informasi media sosial perusahaan</p>
+          </div>
+
+          <div className="grid gap-6">
+            {/* Social Media Links */}
+            <Card>
+              <CardHeader>
+                <CardTitle>Link Media Sosial</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div>
+                  <Label htmlFor="instagram-url">Instagram</Label>
+                  <Input
+                    id="instagram-url"
+                    placeholder="https://www.instagram.com/graphmeg.co"
+                    defaultValue="https://www.instagram.com/graphmeg.co?igsh=NGwwZXg4emxyeWgz&utm_source=qr"
+                    data-testid="input-instagram-url"
+                  />
+                </div>
+                <div>
+                  <Label htmlFor="shopee-url">Shopee</Label>
+                  <Input
+                    id="shopee-url"
+                    placeholder="https://shopee.co.id/graphmeg.co"
+                    defaultValue="https://shopee.co.id/graphmeg.co"
+                    data-testid="input-shopee-url"
+                  />
+                </div>
+                <div>
+                  <Label htmlFor="whatsapp-number">WhatsApp Business</Label>
+                  <Input
+                    id="whatsapp-number"
+                    placeholder="081347777683"
+                    defaultValue="081347777683"
+                    data-testid="input-whatsapp-number"
+                  />
+                </div>
+                <Button className="bg-brand-black text-brand-white hover:bg-gray-800">
+                  Simpan Perubahan
+                </Button>
+              </CardContent>
+            </Card>
+
+            {/* Newsletter Settings */}
+            <Card>
+              <CardHeader>
+                <CardTitle>Newsletter</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div>
+                  <Label htmlFor="newsletter-title">Judul Newsletter</Label>
+                  <Input
+                    id="newsletter-title"
+                    defaultValue="Tetap Terhubung"
+                    data-testid="input-newsletter-title"
+                  />
+                </div>
+                <div>
+                  <Label htmlFor="newsletter-description">Deskripsi Newsletter</Label>
+                  <Textarea
+                    id="newsletter-description"
+                    defaultValue="Berlangganan untuk mendapatkan update layanan terbaru dan penawaran khusus."
+                    rows={3}
+                    data-testid="input-newsletter-description"
+                  />
+                </div>
+                <Button className="bg-brand-black text-brand-white hover:bg-gray-800">
+                  Simpan Perubahan
+                </Button>
+              </CardContent>
+            </Card>
+
+            {/* Social Media Statistics */}
+            <Card>
+              <CardHeader>
+                <CardTitle>Statistik Media Sosial</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="grid grid-cols-3 gap-4 text-center">
+                  <div className="p-4 bg-gray-50 rounded-lg">
+                    <div className="text-2xl font-bold text-brand-black">1.2K</div>
+                    <div className="text-sm text-brand-grey">Instagram Followers</div>
+                  </div>
+                  <div className="p-4 bg-gray-50 rounded-lg">
+                    <div className="text-2xl font-bold text-brand-black">250</div>
+                    <div className="text-sm text-brand-grey">Shopee Followers</div>
+                  </div>
+                  <div className="p-4 bg-gray-50 rounded-lg">
+                    <div className="text-2xl font-bold text-brand-black">89</div>
+                    <div className="text-sm text-brand-grey">Newsletter Subscribers</div>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      )}
+
       {/* Product Modal */}
       <Dialog open={showProductModal} onOpenChange={setShowProductModal}>
         <DialogContent className="max-w-2xl">
