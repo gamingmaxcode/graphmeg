@@ -51,93 +51,93 @@ export class MemStorage implements IStorage {
     // Sample products
     const sampleProducts = [
       {
-        name: "Minimalist Chair",
-        description: "Clean lines, maximum comfort. A beautifully crafted chair that combines modern aesthetics with exceptional comfort.",
-        price: 29900, // $299
+        name: "Kursi Minimalis",
+        description: "Garis bersih, kenyamanan maksimal. Kursi yang dibuat dengan indah menggabungkan estetika modern dengan kenyamanan luar biasa.",
+        price: 4485000, // Rp 4,485,000
         category: "home",
         images: [
           "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=800",
           "https://images.unsplash.com/photo-1586953208448-b95a79798f07?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=800",
         ],
-        whatsappNumber: "+1234567890",
-        shopeeLink: "https://shopee.com/minimalist-chair",
+        whatsappNumber: "+628123456789",
+        shopeeLink: "https://shopee.co.id/kursi-minimalis",
       },
       {
-        name: "Leather Handbag",
-        description: "Premium leather craftsmanship with timeless design.",
-        price: 15900, // $159
+        name: "Tas Kulit Premium",
+        description: "Keahlian kulit premium dengan desain yang tak lekang oleh waktu.",
+        price: 2385000, // Rp 2,385,000
         category: "accessories",
         images: [
           "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=800",
         ],
-        whatsappNumber: "+1234567890",
-        shopeeLink: "https://shopee.com/leather-handbag",
+        whatsappNumber: "+628123456789",
+        shopeeLink: "https://shopee.co.id/tas-kulit-premium",
       },
       {
-        name: "Table Lamp",
-        description: "Geometric modern design with warm lighting.",
-        price: 8900, // $89
+        name: "Lampu Meja",
+        description: "Desain geometris modern dengan pencahayaan hangat.",
+        price: 1335000, // Rp 1,335,000
         category: "home",
         images: [
           "https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=800",
         ],
-        whatsappNumber: "+1234567890",
-        shopeeLink: "https://shopee.com/table-lamp",
+        whatsappNumber: "+628123456789",
+        shopeeLink: "https://shopee.co.id/lampu-meja",
       },
       {
-        name: "Wireless Headphones",
-        description: "Premium sound quality with minimalist design.",
-        price: 19900, // $199
+        name: "Headphone Nirkabel",
+        description: "Kualitas suara premium dengan desain minimalis.",
+        price: 2985000, // Rp 2,985,000
         category: "tech",
         images: [
           "https://images.unsplash.com/photo-1484704849700-f032a568e944?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=800",
         ],
-        whatsappNumber: "+1234567890",
-        shopeeLink: "https://shopee.com/wireless-headphones",
+        whatsappNumber: "+628123456789",
+        shopeeLink: "https://shopee.co.id/headphone-nirkabel",
       },
       {
-        name: "Plant Pot Set",
-        description: "Modern ceramic planters for your home garden.",
-        price: 4500, // $45
+        name: "Set Pot Tanaman",
+        description: "Pot keramik modern untuk taman rumah Anda.",
+        price: 675000, // Rp 675,000
         category: "home",
         images: [
           "https://images.unsplash.com/photo-1485955900006-10f4d324d411?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=800",
         ],
-        whatsappNumber: "+1234567890",
-        shopeeLink: "https://shopee.com/plant-pot-set",
+        whatsappNumber: "+628123456789",
+        shopeeLink: "https://shopee.co.id/set-pot-tanaman",
       },
       {
-        name: "Coffee Mug",
-        description: "Perfect morning companion with clean design.",
-        price: 2500, // $25
+        name: "Mug Kopi",
+        description: "Teman pagi yang sempurna dengan desain bersih.",
+        price: 375000, // Rp 375,000
         category: "home",
         images: [
           "https://images.unsplash.com/photo-1544787219-7f47ccb76574?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=800",
         ],
-        whatsappNumber: "+1234567890",
-        shopeeLink: "https://shopee.com/coffee-mug",
+        whatsappNumber: "+628123456789",
+        shopeeLink: "https://shopee.co.id/mug-kopi",
       },
       {
-        name: "Leather Wallet",
-        description: "Slim and functional with premium materials.",
-        price: 7900, // $79
+        name: "Dompet Kulit",
+        description: "Ramping dan fungsional dengan bahan premium.",
+        price: 1185000, // Rp 1,185,000
         category: "accessories",
         images: [
           "https://images.unsplash.com/photo-1627123424574-724758594e93?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=800",
         ],
-        whatsappNumber: "+1234567890",
-        shopeeLink: "https://shopee.com/leather-wallet",
+        whatsappNumber: "+628123456789",
+        shopeeLink: "https://shopee.co.id/dompet-kulit",
       },
       {
         name: "Smartphone",
-        description: "Latest technology with sleek design.",
-        price: 69900, // $699
+        description: "Teknologi terkini dengan desain yang elegan.",
+        price: 10485000, // Rp 10,485,000
         category: "tech",
         images: [
           "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=800",
         ],
-        whatsappNumber: "+1234567890",
-        shopeeLink: "https://shopee.com/smartphone",
+        whatsappNumber: "+628123456789",
+        shopeeLink: "https://shopee.co.id/smartphone",
       },
     ];
 
@@ -161,7 +161,7 @@ export class MemStorage implements IStorage {
     // Sample settings
     await this.setSetting({ key: "site_title", value: "Graphmeg" });
     await this.setSetting({ key: "site_tagline", value: "Make your ideas become true" });
-    await this.setSetting({ key: "whatsapp_number", value: "+1234567890" });
+    await this.setSetting({ key: "whatsapp_number", value: "+628123456789" });
     await this.setSetting({ key: "instagram_url", value: "https://instagram.com/graphmeg" });
     await this.setSetting({ key: "facebook_url", value: "https://facebook.com/graphmeg" });
     await this.setSetting({ key: "twitter_url", value: "https://twitter.com/graphmeg" });
@@ -188,6 +188,11 @@ export class MemStorage implements IStorage {
       ...insertProduct,
       id,
       createdAt: new Date(),
+      salePrice: insertProduct.salePrice ?? null,
+      isNew: insertProduct.isNew ?? true,
+      isActive: insertProduct.isActive ?? true,
+      whatsappNumber: insertProduct.whatsappNumber ?? null,
+      shopeeLink: insertProduct.shopeeLink ?? null,
     };
     this.products.set(id, product);
     return product;
@@ -223,6 +228,7 @@ export class MemStorage implements IStorage {
     const flashSale: FlashSale = {
       ...insertFlashSale,
       id,
+      isActive: insertFlashSale.isActive ?? true,
     };
     this.flashSales.set(id, flashSale);
     return flashSale;

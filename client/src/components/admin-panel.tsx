@@ -79,7 +79,7 @@ export default function AdminPanel() {
     const productData: InsertProduct = {
       name: formData.get("name") as string,
       description: formData.get("description") as string,
-      price: parseInt(formData.get("price") as string) * 100, // Convert to cents
+      price: parseInt(formData.get("price") as string), // Price in IDR
       category: formData.get("category") as string,
       images: [formData.get("image") as string].filter(Boolean),
       whatsappNumber: formData.get("whatsappNumber") as string,
@@ -101,20 +101,20 @@ export default function AdminPanel() {
     }
   };
 
-  const formatPrice = (price: number) => `$${(price / 100).toFixed(2)}`;
+  const formatPrice = (price: number) => `Rp ${price.toLocaleString('id-ID')}`;
 
   const tabs = [
-    { id: "products", name: "Products" },
+    { id: "products", name: "Produk" },
     { id: "flash-sales", name: "Flash Sales" },
-    { id: "content", name: "Content" },
-    { id: "social", name: "Social Media" },
+    { id: "content", name: "Konten" },
+    { id: "social", name: "Media Sosial" },
   ];
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
       <div className="mb-8">
-        <h1 className="text-3xl font-semibold text-brand-black mb-2">Admin Panel</h1>
-        <p className="text-brand-grey">Manage your products, content, and settings</p>
+        <h1 className="text-3xl font-semibold text-brand-black mb-2">Panel Admin</h1>
+        <p className="text-brand-grey">Kelola produk, konten, dan pengaturan Anda</p>
       </div>
 
       {/* Tabs */}
@@ -139,7 +139,7 @@ export default function AdminPanel() {
       {activeTab === "products" && (
         <div>
           <div className="flex justify-between items-center mb-6">
-            <h2 className="text-xl font-semibold text-brand-black">Products</h2>
+            <h2 className="text-xl font-semibold text-brand-black">Produk</h2>
             <Button
               onClick={() => {
                 setEditingProduct(null);
@@ -149,7 +149,7 @@ export default function AdminPanel() {
               data-testid="button-add-product"
             >
               <Plus className="w-4 h-4 mr-2" />
-              Add Product
+              Tambah Produk
             </Button>
           </div>
 
@@ -258,13 +258,13 @@ export default function AdminPanel() {
         <DialogContent className="max-w-2xl">
           <DialogHeader>
             <DialogTitle>
-              {editingProduct ? "Edit Product" : "Add New Product"}
+              {editingProduct ? "Edit Produk" : "Tambah Produk Baru"}
             </DialogTitle>
           </DialogHeader>
           
           <form onSubmit={handleProductSubmit} className="space-y-4">
             <div>
-              <Label htmlFor="name">Product Name</Label>
+              <Label htmlFor="name">Nama Produk</Label>
               <Input
                 id="name"
                 name="name"
@@ -275,7 +275,7 @@ export default function AdminPanel() {
             </div>
             
             <div>
-              <Label htmlFor="description">Description</Label>
+              <Label htmlFor="description">Deskripsi</Label>
               <Textarea
                 id="description"
                 name="description"
@@ -287,36 +287,36 @@ export default function AdminPanel() {
             
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <Label htmlFor="price">Price ($)</Label>
+                <Label htmlFor="price">Harga (Rp)</Label>
                 <Input
                   id="price"
                   name="price"
                   type="number"
-                  step="0.01"
+                  step="1000"
                   min="0"
-                  defaultValue={editingProduct ? (editingProduct.price / 100).toFixed(2) : ""}
+                  defaultValue={editingProduct?.price ?? ""}
                   required
                   data-testid="input-product-price"
                 />
               </div>
               
               <div>
-                <Label htmlFor="category">Category</Label>
+                <Label htmlFor="category">Kategori</Label>
                 <Select name="category" defaultValue={editingProduct?.category}>
                   <SelectTrigger data-testid="select-product-category">
-                    <SelectValue placeholder="Select category" />
+                    <SelectValue placeholder="Pilih kategori" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="home">Home & Decor</SelectItem>
-                    <SelectItem value="accessories">Accessories</SelectItem>
-                    <SelectItem value="tech">Tech & Gadgets</SelectItem>
+                    <SelectItem value="home">Rumah & Dekorasi</SelectItem>
+                    <SelectItem value="accessories">Aksesori</SelectItem>
+                    <SelectItem value="tech">Teknologi & Gadget</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
             </div>
             
             <div>
-              <Label htmlFor="image">Image URL</Label>
+              <Label htmlFor="image">URL Gambar</Label>
               <Input
                 id="image"
                 name="image"
@@ -329,23 +329,23 @@ export default function AdminPanel() {
             
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <Label htmlFor="whatsappNumber">WhatsApp Number</Label>
+                <Label htmlFor="whatsappNumber">Nomor WhatsApp</Label>
                 <Input
                   id="whatsappNumber"
                   name="whatsappNumber"
-                  placeholder="+1234567890"
+                  placeholder="+628123456789"
                   defaultValue={editingProduct?.whatsappNumber || ""}
                   data-testid="input-product-whatsapp"
                 />
               </div>
               
               <div>
-                <Label htmlFor="shopeeLink">Shopee Link</Label>
+                <Label htmlFor="shopeeLink">Link Shopee</Label>
                 <Input
                   id="shopeeLink"
                   name="shopeeLink"
                   type="url"
-                  placeholder="https://shopee.com/..."
+                  placeholder="https://shopee.co.id/..."
                   defaultValue={editingProduct?.shopeeLink || ""}
                   data-testid="input-product-shopee"
                 />
@@ -357,11 +357,11 @@ export default function AdminPanel() {
                 type="checkbox"
                 id="isNew"
                 name="isNew"
-                defaultChecked={editingProduct?.isNew}
+                defaultChecked={editingProduct?.isNew ?? false}
                 className="rounded border-brand-border"
                 data-testid="checkbox-product-new"
               />
-              <Label htmlFor="isNew">Mark as New</Label>
+              <Label htmlFor="isNew">Tandai sebagai Baru</Label>
             </div>
             
             <div className="flex justify-end space-x-4 pt-4">
@@ -371,7 +371,7 @@ export default function AdminPanel() {
                 onClick={() => setShowProductModal(false)}
                 data-testid="button-cancel-product"
               >
-                Cancel
+                Batal
               </Button>
               <Button
                 type="submit"
@@ -379,7 +379,7 @@ export default function AdminPanel() {
                 disabled={createProductMutation.isPending || updateProductMutation.isPending}
                 data-testid="button-save-product"
               >
-                {editingProduct ? "Update" : "Create"} Product
+                {editingProduct ? "Perbarui" : "Buat"} Produk
               </Button>
             </div>
           </form>

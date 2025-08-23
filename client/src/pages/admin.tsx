@@ -12,7 +12,7 @@ export default function Admin() {
     if (password === "admin123") {
       setIsAuthenticated(true);
     } else {
-      alert("Invalid password");
+      alert("Kata sandi salah");
     }
   };
 
@@ -23,19 +23,19 @@ export default function Admin() {
         <div className="max-w-md mx-auto px-4 py-20">
           <div className="bg-brand-white rounded-xl p-8 shadow-lg">
             <h1 className="text-2xl font-semibold text-brand-black mb-6 text-center">
-              Admin Login
+              Login Admin
             </h1>
             <form onSubmit={handleLogin} className="space-y-4">
               <div>
                 <label className="block text-sm font-medium text-brand-grey mb-2">
-                  Password
+                  Kata Sandi
                 </label>
                 <input
                   type="password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   className="w-full border border-brand-border rounded-lg px-3 py-2 focus:border-brand-black transition-colors"
-                  placeholder="Enter admin password"
+                  placeholder="Masukkan kata sandi admin"
                   data-testid="input-admin-password"
                 />
               </div>
@@ -44,11 +44,11 @@ export default function Admin() {
                 className="w-full bg-brand-black text-brand-white py-2 rounded-lg hover:bg-gray-800 transition-colors font-medium"
                 data-testid="button-admin-login"
               >
-                Login
+                Masuk
               </button>
             </form>
             <p className="text-xs text-brand-grey mt-4 text-center">
-              Demo password: admin123
+              Kata sandi demo: admin123
             </p>
           </div>
         </div>

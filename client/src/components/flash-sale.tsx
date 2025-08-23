@@ -26,7 +26,7 @@ export default function FlashSale() {
   const firstFlashSale = flashSales?.[0];
   const { hours, minutes, seconds } = useTimer(firstFlashSale?.endDate);
 
-  const formatPrice = (price: number) => `$${(price / 100).toFixed(2)}`;
+  const formatPrice = (price: number) => `Rp ${price.toLocaleString('id-ID')}`;
   const calculateSalePrice = (price: number, discount: number) => 
     Math.round(price * (1 - discount / 100));
 
@@ -39,7 +39,7 @@ export default function FlashSale() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-8">
           <h3 className="text-3xl font-semibold text-brand-white mb-4">Flash Sale</h3>
-          <p className="text-brand-grey text-lg mb-6">Limited time offers on selected items</p>
+          <p className="text-brand-grey text-lg mb-6">Penawaran terbatas pada item terpilih</p>
           
           {/* Countdown Timer */}
           <div className="flex justify-center space-x-6 mb-8">
@@ -50,7 +50,7 @@ export default function FlashSale() {
               >
                 {hours.toString().padStart(2, '0')}
               </div>
-              <div className="text-brand-grey text-sm mt-1">Hours</div>
+              <div className="text-brand-grey text-sm mt-1">Jam</div>
             </div>
             <div className="text-center">
               <div 
@@ -59,7 +59,7 @@ export default function FlashSale() {
               >
                 {minutes.toString().padStart(2, '0')}
               </div>
-              <div className="text-brand-grey text-sm mt-1">Minutes</div>
+              <div className="text-brand-grey text-sm mt-1">Menit</div>
             </div>
             <div className="text-center">
               <div 
@@ -68,7 +68,7 @@ export default function FlashSale() {
               >
                 {seconds.toString().padStart(2, '0')}
               </div>
-              <div className="text-brand-grey text-sm mt-1">Seconds</div>
+              <div className="text-brand-grey text-sm mt-1">Detik</div>
             </div>
           </div>
         </div>

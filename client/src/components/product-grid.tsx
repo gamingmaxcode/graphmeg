@@ -5,10 +5,10 @@ import ProductCard from "@/components/product-card";
 import type { Product } from "@shared/schema";
 
 const categories = [
-  { id: "all", name: "All Products" },
-  { id: "home", name: "Home & Decor" },
-  { id: "accessories", name: "Accessories" },
-  { id: "tech", name: "Tech & Gadgets" },
+  { id: "all", name: "Semua Produk" },
+  { id: "home", name: "Rumah & Dekorasi" },
+  { id: "accessories", name: "Aksesori" },
+  { id: "tech", name: "Teknologi & Gadget" },
 ];
 
 export default function ProductGrid() {
@@ -30,8 +30,8 @@ export default function ProductGrid() {
     <section id="categories" className="py-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
-          <h3 className="text-3xl font-semibold text-brand-black mb-4">Shop by Category</h3>
-          <p className="text-brand-grey text-lg">Discover our carefully curated collections</p>
+          <h3 className="text-3xl font-semibold text-brand-black mb-4">Belanja Berdasarkan Kategori</h3>
+          <p className="text-brand-grey text-lg">Temukan koleksi yang dikurasi dengan teliti</p>
         </div>
         
         {/* Category Filters */}
@@ -82,7 +82,7 @@ export default function ProductGrid() {
                   className="bg-brand-black text-brand-white px-8 py-3 hover:bg-gray-800 font-medium"
                   data-testid="button-load-more"
                 >
-                  Load More Products
+                  Muat Lebih Banyak Produk
                 </Button>
               </div>
             )}

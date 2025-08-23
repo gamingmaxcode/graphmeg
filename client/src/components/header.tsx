@@ -22,21 +22,17 @@ export default function Header() {
           
           {/* Navigation */}
           <nav className="hidden md:flex space-x-8">
-            <Link href="/">
-              <a className="text-brand-text hover:text-brand-black transition-colors" data-testid="link-products">
-                Products
-              </a>
+            <Link href="/" className="text-brand-text hover:text-brand-black transition-colors" data-testid="link-products">
+              Produk
             </Link>
             <a href="#categories" className="text-brand-text hover:text-brand-black transition-colors" data-testid="link-categories">
-              Categories
+              Kategori
             </a>
             <a href="#flash-sale" className="text-brand-text hover:text-brand-black transition-colors" data-testid="link-flash-sale">
               Flash Sale
             </a>
-            <Link href="/admin">
-              <a className="text-brand-text hover:text-brand-black transition-colors" data-testid="link-admin">
-                Admin
-              </a>
+            <Link href="/admin" className="text-brand-text hover:text-brand-black transition-colors" data-testid="link-admin">
+              Admin
             </Link>
           </nav>
           
@@ -81,21 +77,17 @@ export default function Header() {
         {isMenuOpen && (
           <div className="md:hidden border-t border-brand-border py-4">
             <nav className="flex flex-col space-y-4">
-              <Link href="/">
-                <a className="text-brand-text hover:text-brand-black transition-colors" data-testid="link-mobile-products">
-                  Products
-                </a>
+              <Link href="/" className="text-brand-text hover:text-brand-black transition-colors" data-testid="link-mobile-products">
+                Produk
               </Link>
               <a href="#categories" className="text-brand-text hover:text-brand-black transition-colors" data-testid="link-mobile-categories">
-                Categories
+                Kategori
               </a>
               <a href="#flash-sale" className="text-brand-text hover:text-brand-black transition-colors" data-testid="link-mobile-flash-sale">
                 Flash Sale
               </a>
-              <Link href="/admin">
-                <a className="text-brand-text hover:text-brand-black transition-colors" data-testid="link-mobile-admin">
-                  Admin
-                </a>
+              <Link href="/admin" className="text-brand-text hover:text-brand-black transition-colors" data-testid="link-mobile-admin">
+                Admin
               </Link>
             </nav>
           </div>

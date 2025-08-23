@@ -10,22 +10,22 @@ export default function Hero() {
               Make your ideas<br />become true
             </h2>
             <p className="text-lg text-brand-grey mb-8 leading-relaxed">
-              Discover our curated collection of minimalist products designed to bring your vision to life. 
-              From modern home essentials to innovative accessories.
+              Temukan koleksi produk minimalis yang dikurasi khusus untuk mewujudkan visi Anda. 
+              Dari kebutuhan rumah modern hingga aksesori inovatif.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
               <Button 
                 className="bg-brand-black text-brand-white px-8 py-3 hover:bg-gray-800 font-medium"
                 data-testid="button-shop-now"
               >
-                Shop Now
+                Belanja Sekarang
               </Button>
               <Button 
                 variant="outline"
                 className="border-brand-border text-brand-text px-8 py-3 hover:bg-brand-bg font-medium"
                 data-testid="button-view-catalog"
               >
-                View Catalog
+                Lihat Katalog
               </Button>
             </div>
           </div>

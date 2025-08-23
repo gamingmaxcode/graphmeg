@@ -9,7 +9,7 @@ interface ProductCardProps {
 }
 
 export default function ProductCard({ product }: ProductCardProps) {
-  const formatPrice = (price: number) => `$${(price / 100).toFixed(2)}`;
+  const formatPrice = (price: number) => `Rp ${price.toLocaleString('id-ID')}`;
 
   return (
     <Link href={`/product/${product.id}`}>

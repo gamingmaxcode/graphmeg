@@ -20,7 +20,7 @@ export default function Footer() {
           <div>
             <h4 className="text-xl font-semibold text-brand-black mb-4">Graphmeg</h4>
             <p className="text-brand-grey mb-6">
-              Make your ideas become true with our curated collection of minimalist products.
+              Wujudkan ide Anda dengan koleksi produk minimalis yang dikurasi khusus.
             </p>
             
             {/* Social Media Links */}
@@ -74,16 +74,16 @@ export default function Footer() {
           
           {/* Quick Links */}
           <div>
-            <h5 className="font-medium text-brand-black mb-4">Quick Links</h5>
+            <h5 className="font-medium text-brand-black mb-4">Tautan Cepat</h5>
             <ul className="space-y-2">
               <li>
                 <a href="#" className="text-brand-grey hover:text-brand-black transition-colors" data-testid="link-about">
-                  About Us
+                  Tentang Kami
                 </a>
               </li>
               <li>
                 <a href="#" className="text-brand-grey hover:text-brand-black transition-colors" data-testid="link-contact">
-                  Contact
+                  Kontak
                 </a>
               </li>
               <li>
@@ -93,7 +93,7 @@ export default function Footer() {
               </li>
               <li>
                 <a href="#" className="text-brand-grey hover:text-brand-black transition-colors" data-testid="link-shipping">
-                  Shipping Info
+                  Info Pengiriman
                 </a>
               </li>
             </ul>
@@ -101,26 +101,26 @@ export default function Footer() {
           
           {/* Categories */}
           <div>
-            <h5 className="font-medium text-brand-black mb-4">Categories</h5>
+            <h5 className="font-medium text-brand-black mb-4">Kategori</h5>
             <ul className="space-y-2">
               <li>
                 <a href="#" className="text-brand-grey hover:text-brand-black transition-colors" data-testid="link-home-decor">
-                  Home & Decor
+                  Rumah & Dekorasi
                 </a>
               </li>
               <li>
                 <a href="#" className="text-brand-grey hover:text-brand-black transition-colors" data-testid="link-fashion-accessories">
-                  Fashion Accessories
+                  Aksesori Fashion
                 </a>
               </li>
               <li>
                 <a href="#" className="text-brand-grey hover:text-brand-black transition-colors" data-testid="link-tech-gadgets">
-                  Tech Gadgets
+                  Gadget Teknologi
                 </a>
               </li>
               <li>
                 <a href="#" className="text-brand-grey hover:text-brand-black transition-colors" data-testid="link-lifestyle">
-                  Lifestyle
+                  Gaya Hidup
                 </a>
               </li>
             </ul>
@@ -128,14 +128,14 @@ export default function Footer() {
           
           {/* Newsletter */}
           <div>
-            <h5 className="font-medium text-brand-black mb-4">Stay Updated</h5>
+            <h5 className="font-medium text-brand-black mb-4">Tetap Terhubung</h5>
             <p className="text-brand-grey mb-4">
-              Subscribe to get updates on new products and special offers.
+              Berlangganan untuk mendapatkan update produk baru dan penawaran khusus.
             </p>
             <form onSubmit={handleSubscribe} className="flex">
               <Input
                 type="email"
-                placeholder="Enter your email"
+                placeholder="Masukkan email Anda"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 className="flex-1 rounded-r-none border-r-0 focus:border-brand-black"
