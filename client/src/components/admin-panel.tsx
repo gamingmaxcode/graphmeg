@@ -108,12 +108,15 @@ export default function AdminPanel() {
     }
   };
 
-  const handleGetUploadParameters = async () => {
+  const handleGetUploadParameters = async (file: any) => {
     try {
+      console.log("Getting upload parameters for file:", file);
       const response = await apiRequest("POST", "/api/objects/upload") as { uploadURL: string };
+      console.log("Upload URL response:", response);
       return {
         method: "PUT" as const,
         url: response.uploadURL,
+        headers: {},
       };
     } catch (error) {
       console.error("Error getting upload parameters:", error);
