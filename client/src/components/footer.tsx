@@ -26,7 +26,7 @@ export default function Footer() {
             {/* Social Media Links */}
             <div className="flex space-x-6">
               <a 
-                href="https://instagram.com/graphmeg" 
+                href="https://www.instagram.com/graphmeg.co?igsh=NGwwZXg4emxyeWgz&utm_source=qr" 
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex flex-col items-center space-y-1 text-brand-grey hover:text-brand-black transition-colors"
@@ -38,7 +38,7 @@ export default function Footer() {
                 <span className="text-xs">Instagram</span>
               </a>
               <a 
-                href="https://shopee.co.id/graphmeg" 
+                href="https://shopee.co.id/graphmeg.co" 
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex flex-col items-center space-y-1 text-brand-grey hover:text-brand-black transition-colors"
@@ -50,7 +50,7 @@ export default function Footer() {
                 <span className="text-xs">Shopee</span>
               </a>
               <a 
-                href="https://wa.me/628123456789" 
+                href="https://wa.me/6281347777683" 
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex flex-col items-center space-y-1 text-brand-grey hover:text-brand-black transition-colors"
