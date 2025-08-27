@@ -1,8 +1,33 @@
 import { db } from "./db";
-import { products, flashSales, settings } from "@shared/schema";
+import { products, flashSales, settings, categories } from "@shared/schema";
 
 async function seedDatabase() {
   console.log("Seeding database...");
+
+  // Clear existing data
+  await db.delete(flashSales);
+  await db.delete(products);
+  await db.delete(categories);
+  await db.delete(settings);
+  console.log("Cleared existing data");
+
+  // Sample categories
+  const sampleCategories = [
+    {
+      name: "Design",
+      slug: "design",
+      description: "Layanan desain grafis profesional"
+    },
+    {
+      name: "Printing",
+      slug: "printing",
+      description: "Layanan cetak berkualitas tinggi"
+    }
+  ];
+
+  // Insert categories
+  const insertedCategories = await db.insert(categories).values(sampleCategories).returning();
+  console.log(`Inserted ${insertedCategories.length} categories`);
 
   // Sample services
   const sampleProducts = [
@@ -11,10 +36,10 @@ async function seedDatabase() {
       description: "Menciptakan identitas brand yang kuat dengan desain logo yang memorable dan profesional. Termasuk 3 konsep desain dan revisi unlimited.",
       price: 750000, // Rp 750,000
       category: "design",
-      images: [
+      images: JSON.stringify([
         "https://images.unsplash.com/photo-1626785774573-4b799315345d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=800",
         "https://images.unsplash.com/photo-1611224923853-80b023f02d71?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=800",
-      ],
+      ]),
       whatsappNumber: "6281347777683",
       shopeeLink: "https://shopee.co.id/graphmeg.co",
     },
@@ -23,9 +48,9 @@ async function seedDatabase() {
       description: "Cetak brosur berkualitas tinggi dengan kertas premium 230gsm. Minimal order 100 lembar, warna full color.",
       price: 350000, // Rp 350,000
       category: "printing",
-      images: [
+      images: JSON.stringify([
         "https://images.unsplash.com/photo-1586953208448-b95a79798f07?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=800",
-      ],
+      ]),
       whatsappNumber: "6281347777683",
       shopeeLink: "https://shopee.co.id/graphmeg.co",
     },
@@ -34,9 +59,9 @@ async function seedDatabase() {
       description: "Desain poster yang eye-catching untuk event, konser, atau promosi bisnis Anda. Siap cetak dalam berbagai ukuran.",
       price: 450000, // Rp 450,000
       category: "design",
-      images: [
+      images: JSON.stringify([
         "https://images.unsplash.com/photo-1611224923853-80b023f02d71?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=800",
-      ],
+      ]),
       whatsappNumber: "6281347777683",
       shopeeLink: "https://shopee.co.id/graphmeg.co",
     },
@@ -45,9 +70,9 @@ async function seedDatabase() {
       description: "Cetak banner outdoor tahan cuaca dengan bahan flexi premium. Ukuran custom sesuai kebutuhan, cocok untuk promosi bisnis.",
       price: 125000, // Rp 125,000 per m²
       category: "printing",
-      images: [
+      images: JSON.stringify([
         "https://images.unsplash.com/photo-1581833971358-2c8b550f87b3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=800",
-      ],
+      ]),
       whatsappNumber: "6281347777683",
       shopeeLink: "https://shopee.co.id/graphmeg.co",
     },
@@ -56,9 +81,9 @@ async function seedDatabase() {
       description: "Paket lengkap untuk membangun identitas brand bisnis Anda. Termasuk logo, kartu nama, kop surat, dan brand guideline.",
       price: 2500000, // Rp 2,500,000
       category: "design",
-      images: [
+      images: JSON.stringify([
         "https://images.unsplash.com/photo-1626785774573-4b799315345d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=800",
-      ],
+      ]),
       whatsappNumber: "6281347777683",
       shopeeLink: "https://shopee.co.id/graphmeg.co",
     },
@@ -67,9 +92,9 @@ async function seedDatabase() {
       description: "Kartu nama eksklusif dengan finishing premium. Pilihan kertas art paper, linen, atau laminasi doff. Minimal 1 box (100 pcs).",
       price: 150000, // Rp 150,000
       category: "printing",
-      images: [
+      images: JSON.stringify([
         "https://images.unsplash.com/photo-1586953208448-b95a79798f07?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=800",
-      ],
+      ]),
       whatsappNumber: "6281347777683",
       shopeeLink: "https://shopee.co.id/graphmeg.co",
     },
@@ -78,9 +103,9 @@ async function seedDatabase() {
       description: "Paket desain feed Instagram yang konsisten dan menarik untuk meningkatkan engagement followers Anda. 9 design template.",
       price: 650000, // Rp 650,000
       category: "design",
-      images: [
+      images: JSON.stringify([
         "https://images.unsplash.com/photo-1611224923853-80b023f02d71?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=800",
-      ],
+      ]),
       whatsappNumber: "6281347777683",
       shopeeLink: "https://shopee.co.id/graphmeg.co",
     },
@@ -89,9 +114,9 @@ async function seedDatabase() {
       description: "Cetak stiker vinyl dengan cutting custom sesuai desain Anda. Waterproof dan tahan lama, cocok untuk branding atau dekorasi.",
       price: 75000, // Rp 75,000 per 10 pcs
       category: "printing",
-      images: [
+      images: JSON.stringify([
         "https://images.unsplash.com/photo-1581833971358-2c8b550f87b3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=800",
-      ],
+      ]),
       whatsappNumber: "6281347777683",
       shopeeLink: "https://shopee.co.id/graphmeg.co",
     },

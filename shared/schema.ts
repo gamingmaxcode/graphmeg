@@ -1,45 +1,45 @@
 import { sql } from "drizzle-orm";
-import { pgTable, text, varchar, integer, boolean, timestamp } from "drizzle-orm/pg-core";
+import { sqliteTable, text, integer } from "drizzle-orm/sqlite-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
-export const products = pgTable("products", {
-  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+export const products = sqliteTable("products", {
+  id: text("id").primaryKey().default(sql`(lower(hex(randomblob(16))))`),
   name: text("name").notNull(),
   description: text("description").notNull(),
   price: integer("price").notNull(), // price in cents
   salePrice: integer("sale_price"), // sale price in cents
   category: text("category").notNull(),
-  images: text("images").array().notNull(),
-  isNew: boolean("is_new").default(true),
-  isActive: boolean("is_active").default(true),
+  images: text("images").notNull(), // JSON string
+  isNew: integer("is_new", { mode: 'boolean' }).default(true),
+  isActive: integer("is_active", { mode: 'boolean' }).default(true),
   whatsappNumber: text("whatsapp_number"),
   shopeeLink: text("shopee_link"),
-  createdAt: timestamp("created_at").defaultNow(),
+  createdAt: integer("created_at", { mode: 'timestamp' }).default(sql`(unixepoch())`),
 });
 
-export const flashSales = pgTable("flash_sales", {
-  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
-  productId: varchar("product_id").notNull().references(() => products.id),
+export const flashSales = sqliteTable("flash_sales", {
+  id: text("id").primaryKey().default(sql`(lower(hex(randomblob(16))))`),
+  productId: text("product_id").notNull().references(() => products.id),
   discountPercentage: integer("discount_percentage").notNull(),
-  endDate: timestamp("end_date").notNull(),
-  isActive: boolean("is_active").default(true),
+  endDate: integer("end_date", { mode: 'timestamp' }).notNull(),
+  isActive: integer("is_active", { mode: 'boolean' }).default(true),
 });
 
-export const settings = pgTable("settings", {
-  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+export const settings = sqliteTable("settings", {
+  id: text("id").primaryKey().default(sql`(lower(hex(randomblob(16))))`),
   key: text("key").notNull().unique(),
   value: text("value").notNull(),
 });
 
-export const categories = pgTable("categories", {
-  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+export const categories = sqliteTable("categories", {
+  id: text("id").primaryKey().default(sql`(lower(hex(randomblob(16))))`),
   name: text("name").notNull(),
   slug: text("slug").notNull().unique(),
   description: text("description"),
-  isActive: boolean("is_active").default(true),
+  isActive: integer("is_active", { mode: 'boolean' }).default(true),
   sortOrder: integer("sort_order").default(0),
-  createdAt: timestamp("created_at").defaultNow(),
+  createdAt: integer("created_at", { mode: 'timestamp' }).default(sql`(unixepoch())`),
 });
 
 export const insertProductSchema = createInsertSchema(products).omit({

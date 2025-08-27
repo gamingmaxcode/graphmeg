@@ -1,0 +1,880 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Graphmeg - Make your ideas become true</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-black': '#000000',
+                        'brand-white': '#FFFFFF',
+                        'brand-grey': '#808080',
+                        'brand-bg': '#F5F5F5',
+                        'brand-text': '#333333',
+                        'brand-border': '#E0E0E0'
+                    },
+                    fontFamily: {
+                        'inter': ['Inter', 'system-ui', 'sans-serif']
+                    },
+                    spacing: {
+                        '5': '20px'
+                    }
+                }
+            }
+        };
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="font-inter bg-brand-bg text-brand-text">
+    <!-- @COMPONENT: Header -->
+    <header class="bg-brand-white border-b border-brand-border sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <h1 class="text-2xl font-semibold text-brand-black">Graphmeg</h1>
+                    <span class="ml-2 text-sm text-brand-grey hidden sm:block">Make your ideas become true</span>
+                </div>
+                
+                <!-- Navigation -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#" class="text-brand-text hover:text-brand-black transition-colors">Products</a>
+                    <a href="#" class="text-brand-text hover:text-brand-black transition-colors">Categories</a>
+                    <a href="#" class="text-brand-text hover:text-brand-black transition-colors">Flash Sale</a>
+                    <a href="#" class="text-brand-text hover:text-brand-black transition-colors">About</a>
+                </nav>
+                
+                <!-- Search & Cart -->
+                <div class="flex items-center space-x-4">
+                    <button class="p-2 hover:bg-brand-bg rounded-lg transition-colors">
+                        <i class="fas fa-search text-brand-text"></i>
+                    </button>
+                    <button class="p-2 hover:bg-brand-bg rounded-lg transition-colors relative">
+                        <i class="fas fa-shopping-cart text-brand-text"></i>
+                        <span class="absolute -top-1 -right-1 bg-brand-black text-brand-white text-xs rounded-full w-5 h-5 flex items-center justify-center" data-bind="cart.itemCount">3</span>
+                    </button>
+                    <button class="md:hidden p-2 hover:bg-brand-bg rounded-lg transition-colors">
+                        <i class="fas fa-bars text-brand-text"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+    <!-- @END_COMPONENT: Header -->
+
+    <!-- @COMPONENT: Hero Section -->
+    <section class="bg-brand-white py-12 lg:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-4xl lg:text-5xl font-semibold text-brand-black mb-6 leading-tight">
+                        Make your ideas<br>become true
+                    </h2>
+                    <p class="text-lg text-brand-grey mb-8 leading-relaxed">
+                        Discover our curated collection of minimalist products designed to bring your vision to life. From modern home essentials to innovative accessories.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <button class="bg-brand-black text-brand-white px-8 py-3 rounded-lg hover:bg-gray-800 transition-colors font-medium">
+                            Shop Now
+                        </button>
+                        <button class="border border-brand-border text-brand-text px-8 py-3 rounded-lg hover:bg-brand-bg transition-colors font-medium">
+                            View Catalog
+                        </button>
+                    </div>
+                </div>
+                <div class="relative">
+                    <!-- Modern minimalist workspace setup -->
+                    <img src="https://images.unsplash.com/photo-1586953208448-b95a79798f07?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=600" 
+                         alt="Modern minimalist workspace with laptop and accessories" 
+                         class="rounded-2xl shadow-lg w-full h-auto">
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: Hero Section -->
+
+    <!-- @COMPONENT: Flash Sale Section -->
+    <section class="bg-brand-black py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-8">
+                <h3 class="text-3xl font-semibold text-brand-white mb-4">Flash Sale</h3>
+                <p class="text-brand-grey text-lg mb-6">Limited time offers on selected items</p>
+                
+                <!-- Countdown Timer -->
+                <div class="flex justify-center space-x-6 mb-8" data-implementation="Implement countdown timer with actual flash sale end time">
+                    <div class="text-center">
+                        <div class="bg-brand-white text-brand-black text-2xl font-bold rounded-lg px-4 py-2 min-w-[60px]" data-bind="timer.hours">23</div>
+                        <div class="text-brand-grey text-sm mt-1">Hours</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="bg-brand-white text-brand-black text-2xl font-bold rounded-lg px-4 py-2 min-w-[60px]" data-bind="timer.minutes">45</div>
+                        <div class="text-brand-grey text-sm mt-1">Minutes</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="bg-brand-white text-brand-black text-2xl font-bold rounded-lg px-4 py-2 min-w-[60px]" data-bind="timer.seconds">32</div>
+                        <div class="text-brand-grey text-sm mt-1">Seconds</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Flash Sale Products -->
+            <!-- @MAP: flashSaleProducts.map(product => ( -->
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="bg-brand-white rounded-xl overflow-hidden hover:shadow-lg transition-shadow duration-300">
+                    <!-- Minimalist watch on white background -->
+                    <img src="https://images.unsplash.com/photo-1524592094714-0f0654e20314?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=300" 
+                         alt="Minimalist watch with clean design" 
+                         class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <span class="bg-red-500 text-white text-xs px-2 py-1 rounded-full">50% OFF</span>
+                        <h4 class="font-medium text-brand-black mt-3 mb-2" data-bind="product.name">Minimalist Watch</h4>
+                        <div class="flex items-center space-x-2">
+                            <span class="text-lg font-semibold text-brand-black" data-bind="product.salePrice">$199</span>
+                            <span class="text-brand-grey line-through" data-bind="product.originalPrice">$399</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-brand-white rounded-xl overflow-hidden hover:shadow-lg transition-shadow duration-300">
+                    <!-- Modern desk lamp clean background -->
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=300" 
+                         alt="Modern desk lamp with adjustable arm" 
+                         class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <span class="bg-red-500 text-white text-xs px-2 py-1 rounded-full">30% OFF</span>
+                        <h4 class="font-medium text-brand-black mt-3 mb-2" data-bind="product.name">Modern Desk Lamp</h4>
+                        <div class="flex items-center space-x-2">
+                            <span class="text-lg font-semibold text-brand-black" data-bind="product.salePrice">$89</span>
+                            <span class="text-brand-grey line-through" data-bind="product.originalPrice">$129</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-brand-white rounded-xl overflow-hidden hover:shadow-lg transition-shadow duration-300">
+                    <!-- Minimalist ceramic vase white background -->
+                    <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=300" 
+                         alt="Minimalist ceramic vase with clean lines" 
+                         class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <span class="bg-red-500 text-white text-xs px-2 py-1 rounded-full">40% OFF</span>
+                        <h4 class="font-medium text-brand-black mt-3 mb-2" data-bind="product.name">Ceramic Vase</h4>
+                        <div class="flex items-center space-x-2">
+                            <span class="text-lg font-semibold text-brand-black" data-bind="product.salePrice">$45</span>
+                            <span class="text-brand-grey line-through" data-bind="product.originalPrice">$75</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- @END_MAP )) -->
+        </div>
+    </section>
+    <!-- @END_COMPONENT: Flash Sale Section -->
+
+    <!-- @COMPONENT: Product Categories -->
+    <section class="py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h3 class="text-3xl font-semibold text-brand-black mb-4">Shop by Category</h3>
+                <p class="text-brand-grey text-lg">Discover our carefully curated collections</p>
+            </div>
+            
+            <div class="grid md:grid-cols-4 gap-6 mb-8">
+                <button class="bg-brand-white border border-brand-border rounded-lg px-6 py-3 hover:bg-brand-black hover:text-brand-white transition-colors font-medium" data-event="click:filterByCategory" data-category="all">
+                    All Products
+                </button>
+                <button class="bg-brand-white border border-brand-border rounded-lg px-6 py-3 hover:bg-brand-black hover:text-brand-white transition-colors font-medium" data-event="click:filterByCategory" data-category="home">
+                    Home & Decor
+                </button>
+                <button class="bg-brand-white border border-brand-border rounded-lg px-6 py-3 hover:bg-brand-black hover:text-brand-white transition-colors font-medium" data-event="click:filterByCategory" data-category="accessories">
+                    Accessories
+                </button>
+                <button class="bg-brand-white border border-brand-border rounded-lg px-6 py-3 hover:bg-brand-black hover:text-brand-white transition-colors font-medium" data-event="click:filterByCategory" data-category="tech">
+                    Tech & Gadgets
+                </button>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: Product Categories -->
+
+    <!-- @COMPONENT: Product Catalog -->
+    <section class="pb-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- @MAP: products.map(product => ( -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" data-implementation="Implement dynamic product grid with filtering">
+                
+                <!-- Product 1 -->
+                <div class="bg-brand-white rounded-xl overflow-hidden hover:shadow-lg transition-shadow duration-300 cursor-pointer" data-event="click:viewProduct" data-product-id="1">
+                    <div class="relative">
+                        <!-- Modern minimalist chair white background -->
+                        <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=400" 
+                             alt="Modern minimalist chair with clean lines" 
+                             class="w-full h-64 object-cover">
+                        <span class="absolute top-3 left-3 bg-brand-black text-brand-white text-xs px-2 py-1 rounded-full">NEW</span>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="font-medium text-brand-black mb-2" data-bind="product.name">Minimalist Chair</h4>
+                        <p class="text-brand-grey text-sm mb-3" data-bind="product.description">Clean lines, maximum comfort</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-lg font-semibold text-brand-black" data-bind="product.price">$299</span>
+                            <button class="text-brand-grey hover:text-brand-black transition-colors">
+                                <i class="fas fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="bg-brand-white rounded-xl overflow-hidden hover:shadow-lg transition-shadow duration-300 cursor-pointer" data-event="click:viewProduct" data-product-id="2">
+                    <div class="relative">
+                        <!-- Minimalist leather bag clean background -->
+                        <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=400" 
+                             alt="Minimalist leather handbag with simple design" 
+                             class="w-full h-64 object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h4 class="font-medium text-brand-black mb-2" data-bind="product.name">Leather Handbag</h4>
+                        <p class="text-brand-grey text-sm mb-3" data-bind="product.description">Premium leather craftsmanship</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-lg font-semibold text-brand-black" data-bind="product.price">$159</span>
+                            <button class="text-brand-grey hover:text-brand-black transition-colors">
+                                <i class="fas fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="bg-brand-white rounded-xl overflow-hidden hover:shadow-lg transition-shadow duration-300 cursor-pointer" data-event="click:viewProduct" data-product-id="3">
+                    <div class="relative">
+                        <!-- Modern table lamp with geometric design -->
+                        <img src="https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=400" 
+                             alt="Modern table lamp with geometric base" 
+                             class="w-full h-64 object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h4 class="font-medium text-brand-black mb-2" data-bind="product.name">Table Lamp</h4>
+                        <p class="text-brand-grey text-sm mb-3" data-bind="product.description">Geometric modern design</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-lg font-semibold text-brand-black" data-bind="product.price">$89</span>
+                            <button class="text-brand-grey hover:text-brand-black transition-colors">
+                                <i class="fas fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="bg-brand-white rounded-xl overflow-hidden hover:shadow-lg transition-shadow duration-300 cursor-pointer" data-event="click:viewProduct" data-product-id="4">
+                    <div class="relative">
+                        <!-- Wireless headphones clean white background -->
+                        <img src="https://images.unsplash.com/photo-1484704849700-f032a568e944?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=400" 
+                             alt="Wireless headphones with minimalist design" 
+                             class="w-full h-64 object-cover">
+                        <span class="absolute top-3 left-3 bg-brand-black text-brand-white text-xs px-2 py-1 rounded-full">NEW</span>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="font-medium text-brand-black mb-2" data-bind="product.name">Wireless Headphones</h4>
+                        <p class="text-brand-grey text-sm mb-3" data-bind="product.description">Premium sound quality</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-lg font-semibold text-brand-black" data-bind="product.price">$199</span>
+                            <button class="text-brand-grey hover:text-brand-black transition-colors">
+                                <i class="fas fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 5 -->
+                <div class="bg-brand-white rounded-xl overflow-hidden hover:shadow-lg transition-shadow duration-300 cursor-pointer" data-event="click:viewProduct" data-product-id="5">
+                    <div class="relative">
+                        <!-- Minimalist plant pot with succulent -->
+                        <img src="https://images.unsplash.com/photo-1485955900006-10f4d324d411?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=400" 
+                             alt="Minimalist plant pot with succulent" 
+                             class="w-full h-64 object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h4 class="font-medium text-brand-black mb-2" data-bind="product.name">Plant Pot Set</h4>
+                        <p class="text-brand-grey text-sm mb-3" data-bind="product.description">Modern ceramic planters</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-lg font-semibold text-brand-black" data-bind="product.price">$45</span>
+                            <button class="text-brand-grey hover:text-brand-black transition-colors">
+                                <i class="fas fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 6 -->
+                <div class="bg-brand-white rounded-xl overflow-hidden hover:shadow-lg transition-shadow duration-300 cursor-pointer" data-event="click:viewProduct" data-product-id="6">
+                    <div class="relative">
+                        <!-- Modern coffee mug clean design -->
+                        <img src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=400" 
+                             alt="Modern coffee mug with clean design" 
+                             class="w-full h-64 object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h4 class="font-medium text-brand-black mb-2" data-bind="product.name">Coffee Mug</h4>
+                        <p class="text-brand-grey text-sm mb-3" data-bind="product.description">Perfect morning companion</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-lg font-semibold text-brand-black" data-bind="product.price">$25</span>
+                            <button class="text-brand-grey hover:text-brand-black transition-colors">
+                                <i class="fas fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 7 -->
+                <div class="bg-brand-white rounded-xl overflow-hidden hover:shadow-lg transition-shadow duration-300 cursor-pointer" data-event="click:viewProduct" data-product-id="7">
+                    <div class="relative">
+                        <!-- Minimalist wallet leather clean background -->
+                        <img src="https://images.unsplash.com/photo-1627123424574-724758594e93?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=400" 
+                             alt="Minimalist leather wallet with clean design" 
+                             class="w-full h-64 object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h4 class="font-medium text-brand-black mb-2" data-bind="product.name">Leather Wallet</h4>
+                        <p class="text-brand-grey text-sm mb-3" data-bind="product.description">Slim and functional</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-lg font-semibold text-brand-black" data-bind="product.price">$79</span>
+                            <button class="text-brand-grey hover:text-brand-black transition-colors">
+                                <i class="fas fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 8 -->
+                <div class="bg-brand-white rounded-xl overflow-hidden hover:shadow-lg transition-shadow duration-300 cursor-pointer" data-event="click:viewProduct" data-product-id="8">
+                    <div class="relative">
+                        <!-- Modern smartphone on clean background -->
+                        <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=400" 
+                             alt="Modern smartphone with sleek design" 
+                             class="w-full h-64 object-cover">
+                        <span class="absolute top-3 left-3 bg-brand-black text-brand-white text-xs px-2 py-1 rounded-full">NEW</span>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="font-medium text-brand-black mb-2" data-bind="product.name">Smartphone</h4>
+                        <p class="text-brand-grey text-sm mb-3" data-bind="product.description">Latest technology</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-lg font-semibold text-brand-black" data-bind="product.price">$699</span>
+                            <button class="text-brand-grey hover:text-brand-black transition-colors">
+                                <i class="fas fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <!-- @END_MAP )) -->
+            
+            <div class="text-center mt-12">
+                <button class="bg-brand-black text-brand-white px-8 py-3 rounded-lg hover:bg-gray-800 transition-colors font-medium">
+                    Load More Products
+                </button>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: Product Catalog -->
+
+    <!-- @COMPONENT: Product Detail Modal (Hidden by default) -->
+    <div id="productModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden" data-implementation="Show/hide based on product selection">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-brand-white rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+                <div class="p-6">
+                    <!-- Close Button -->
+                    <div class="flex justify-end mb-4">
+                        <button class="text-brand-grey hover:text-brand-black transition-colors" data-event="click:closeModal">
+                            <i class="fas fa-times text-xl"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="grid lg:grid-cols-2 gap-8">
+                        <!-- Product Images -->
+                        <div>
+                            <div class="mb-4">
+                                <!-- Main product image -->
+                                <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&h=600" 
+                                     alt="Product main image" 
+                                     class="w-full h-96 object-cover rounded-xl" 
+                                     data-bind="selectedProduct.mainImage">
+                            </div>
+                            <!-- Thumbnail Gallery -->
+                            <div class="grid grid-cols-4 gap-3">
+                                <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=150&h=150" 
+                                     alt="Product thumbnail 1" 
+                                     class="w-full h-20 object-cover rounded-lg cursor-pointer border border-brand-border hover:border-brand-black transition-colors">
+                                <img src="https://images.unsplash.com/photo-1586953208448-b95a79798f07?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=150&h=150" 
+                                     alt="Product thumbnail 2" 
+                                     class="w-full h-20 object-cover rounded-lg cursor-pointer border border-brand-border hover:border-brand-black transition-colors">
+                                <img src="https://images.unsplash.com/photo-1524592094714-0f0654e20314?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=150&h=150" 
+                                     alt="Product thumbnail 3" 
+                                     class="w-full h-20 object-cover rounded-lg cursor-pointer border border-brand-border hover:border-brand-black transition-colors">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=150&h=150" 
+                                     alt="Product thumbnail 4" 
+                                     class="w-full h-20 object-cover rounded-lg cursor-pointer border border-brand-border hover:border-brand-black transition-colors">
+                            </div>
+                        </div>
+                        
+                        <!-- Product Details -->
+                        <div>
+                            <div class="mb-6">
+                                <span class="bg-brand-black text-brand-white text-xs px-2 py-1 rounded-full">NEW</span>
+                                <h3 class="text-2xl font-semibold text-brand-black mt-3 mb-2" data-bind="selectedProduct.name">Minimalist Chair</h3>
+                                <p class="text-brand-grey mb-4" data-bind="selectedProduct.description">
+                                    A beautifully crafted chair that combines modern aesthetics with exceptional comfort. Made with premium materials and attention to detail.
+                                </p>
+                                <div class="text-3xl font-semibold text-brand-black mb-6" data-bind="selectedProduct.price">$299</div>
+                            </div>
+                            
+                            <!-- Options -->
+                            <div class="mb-6">
+                                <h4 class="font-medium text-brand-black mb-3">Color Options</h4>
+                                <div class="flex space-x-3">
+                                    <button class="w-8 h-8 rounded-full bg-black border-2 border-brand-border hover:border-brand-black transition-colors" data-color="black"></button>
+                                    <button class="w-8 h-8 rounded-full bg-white border-2 border-brand-border hover:border-brand-black transition-colors" data-color="white"></button>
+                                    <button class="w-8 h-8 rounded-full bg-gray-500 border-2 border-brand-border hover:border-brand-black transition-colors" data-color="grey"></button>
+                                </div>
+                            </div>
+                            
+                            <!-- Quantity -->
+                            <div class="mb-6">
+                                <h4 class="font-medium text-brand-black mb-3">Quantity</h4>
+                                <div class="flex items-center space-x-3">
+                                    <button class="w-10 h-10 border border-brand-border rounded-lg flex items-center justify-center hover:bg-brand-bg transition-colors" data-event="click:decreaseQuantity">
+                                        <i class="fas fa-minus text-sm"></i>
+                                    </button>
+                                    <span class="w-12 text-center font-medium" data-bind="quantity">1</span>
+                                    <button class="w-10 h-10 border border-brand-border rounded-lg flex items-center justify-center hover:bg-brand-bg transition-colors" data-event="click:increaseQuantity">
+                                        <i class="fas fa-plus text-sm"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <!-- Checkout Options -->
+                            <div class="space-y-4">
+                                <h4 class="font-medium text-brand-black">Purchase Options</h4>
+                                <a href="https://wa.me/1234567890?text=I'm interested in this product" 
+                                   class="flex items-center justify-center w-full bg-green-500 text-white px-6 py-3 rounded-lg hover:bg-green-600 transition-colors font-medium"
+                                   data-implementation="Include actual WhatsApp number and product details">
+                                    <i class="fab fa-whatsapp mr-2"></i>
+                                    Contact via WhatsApp
+                                </a>
+                                <a href="https://shopee.com/product-link" 
+                                   class="flex items-center justify-center w-full bg-orange-500 text-white px-6 py-3 rounded-lg hover:bg-orange-600 transition-colors font-medium"
+                                   data-implementation="Include actual Shopee product link">
+                                    <i class="fas fa-shopping-bag mr-2"></i>
+                                    Buy on Shopee
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Recommended Products -->
+                    <div class="mt-12 border-t border-brand-border pt-8">
+                        <h4 class="text-xl font-semibold text-brand-black mb-6">Similar Products</h4>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                            <!-- Similar product 1 -->
+                            <div class="bg-brand-bg rounded-lg overflow-hidden hover:shadow-md transition-shadow cursor-pointer">
+                                <!-- Modern minimalist stool -->
+                                <img src="https://images.unsplash.com/photo-1506439773649-6e0eb8cfb237?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=200&h=200" 
+                                     alt="Modern minimalist stool" 
+                                     class="w-full h-32 object-cover">
+                                <div class="p-3">
+                                    <h5 class="font-medium text-brand-black text-sm">Modern Stool</h5>
+                                    <span class="text-brand-grey text-sm">$149</span>
+                                </div>
+                            </div>
+                            <!-- Similar product 2 -->
+                            <div class="bg-brand-bg rounded-lg overflow-hidden hover:shadow-md transition-shadow cursor-pointer">
+                                <!-- Minimalist table clean design -->
+                                <img src="https://images.unsplash.com/photo-1506439773649-6e0eb8cfb237?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=200&h=200" 
+                                     alt="Minimalist dining table" 
+                                     class="w-full h-32 object-cover">
+                                <div class="p-3">
+                                    <h5 class="font-medium text-brand-black text-sm">Dining Table</h5>
+                                    <span class="text-brand-grey text-sm">$599</span>
+                                </div>
+                            </div>
+                            <!-- Similar product 3 -->
+                            <div class="bg-brand-bg rounded-lg overflow-hidden hover:shadow-md transition-shadow cursor-pointer">
+                                <!-- Modern bench minimal design -->
+                                <img src="https://images.unsplash.com/photo-1506318137071-a8e063b4bec0?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=200&h=200" 
+                                     alt="Modern bench with minimal design" 
+                                     class="w-full h-32 object-cover">
+                                <div class="p-3">
+                                    <h5 class="font-medium text-brand-black text-sm">Modern Bench</h5>
+                                    <span class="text-brand-grey text-sm">$199</span>
+                                </div>
+                            </div>
+                            <!-- Similar product 4 -->
+                            <div class="bg-brand-bg rounded-lg overflow-hidden hover:shadow-md transition-shadow cursor-pointer">
+                                <!-- Minimalist side table -->
+                                <img src="https://images.unsplash.com/photo-1506318137071-a8e063b4bec0?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=200&h=200" 
+                                     alt="Minimalist side table" 
+                                     class="w-full h-32 object-cover">
+                                <div class="p-3">
+                                    <h5 class="font-medium text-brand-black text-sm">Side Table</h5>
+                                    <span class="text-brand-grey text-sm">$129</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: Product Detail Modal -->
+
+    <!-- @COMPONENT: Admin Panel (Hidden by default) -->
+    <div id="adminPanel" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden" data-implementation="Admin authentication required">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-brand-white rounded-2xl max-w-6xl w-full max-h-[90vh] overflow-y-auto">
+                <div class="p-6">
+                    <!-- Admin Header -->
+                    <div class="flex justify-between items-center border-b border-brand-border pb-4 mb-6">
+                        <h3 class="text-2xl font-semibold text-brand-black">Admin Panel</h3>
+                        <button class="text-brand-grey hover:text-brand-black transition-colors" data-event="click:closeAdminPanel">
+                            <i class="fas fa-times text-xl"></i>
+                        </button>
+                    </div>
+                    
+                    <!-- Admin Tabs -->
+                    <div class="flex space-x-6 border-b border-brand-border mb-6">
+                        <button class="pb-3 border-b-2 border-brand-black text-brand-black font-medium" data-tab="products">Products</button>
+                        <button class="pb-3 border-b-2 border-transparent text-brand-grey hover:text-brand-black transition-colors" data-tab="flash-sales">Flash Sales</button>
+                        <button class="pb-3 border-b-2 border-transparent text-brand-grey hover:text-brand-black transition-colors" data-tab="content">Content</button>
+                        <button class="pb-3 border-b-2 border-transparent text-brand-grey hover:text-brand-black transition-colors" data-tab="social">Social Media</button>
+                    </div>
+                    
+                    <!-- Products Tab -->
+                    <div id="productsTab" class="tab-content">
+                        <div class="mb-6">
+                            <button class="bg-brand-black text-brand-white px-4 py-2 rounded-lg hover:bg-gray-800 transition-colors" data-event="click:addProduct">
+                                <i class="fas fa-plus mr-2"></i>Add New Product
+                            </button>
+                        </div>
+                        
+                        <!-- Products Table -->
+                        <div class="overflow-x-auto">
+                            <table class="w-full border border-brand-border rounded-lg">
+                                <thead class="bg-brand-bg">
+                                    <tr>
+                                        <th class="text-left p-4 font-medium text-brand-black">Image</th>
+                                        <th class="text-left p-4 font-medium text-brand-black">Name</th>
+                                        <th class="text-left p-4 font-medium text-brand-black">Price</th>
+                                        <th class="text-left p-4 font-medium text-brand-black">Category</th>
+                                        <th class="text-left p-4 font-medium text-brand-black">Status</th>
+                                        <th class="text-left p-4 font-medium text-brand-black">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody data-implementation="Populate with actual product data">
+                                    <tr class="border-t border-brand-border">
+                                        <td class="p-4">
+                                            <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=60&h=60" 
+                                                 alt="Product thumbnail" 
+                                                 class="w-12 h-12 object-cover rounded">
+                                        </td>
+                                        <td class="p-4 text-brand-black">Minimalist Chair</td>
+                                        <td class="p-4 text-brand-black">$299</td>
+                                        <td class="p-4 text-brand-grey">Home & Decor</td>
+                                        <td class="p-4">
+                                            <span class="bg-green-100 text-green-800 px-2 py-1 rounded-full text-xs">Active</span>
+                                        </td>
+                                        <td class="p-4">
+                                            <div class="flex space-x-2">
+                                                <button class="text-brand-grey hover:text-brand-black transition-colors" data-event="click:editProduct">
+                                                    <i class="fas fa-edit"></i>
+                                                </button>
+                                                <button class="text-red-500 hover:text-red-700 transition-colors" data-event="click:deleteProduct">
+                                                    <i class="fas fa-trash"></i>
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <!-- More product rows would be rendered here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <!-- Flash Sales Tab -->
+                    <div id="flashSalesTab" class="tab-content hidden">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div class="bg-brand-bg p-6 rounded-lg">
+                                <h4 class="font-medium text-brand-black mb-4">Current Flash Sale</h4>
+                                <div class="space-y-4">
+                                    <div>
+                                        <label class="block text-sm font-medium text-brand-grey mb-2">End Date & Time</label>
+                                        <input type="datetime-local" class="w-full border border-brand-border rounded-lg px-3 py-2 focus:border-brand-black transition-colors" data-bind="flashSale.endTime">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-brand-grey mb-2">Discount Percentage</label>
+                                        <input type="number" placeholder="30" min="1" max="99" class="w-full border border-brand-border rounded-lg px-3 py-2 focus:border-brand-black transition-colors" data-bind="flashSale.discount">
+                                    </div>
+                                    <button class="bg-brand-black text-brand-white px-4 py-2 rounded-lg hover:bg-gray-800 transition-colors w-full" data-event="click:updateFlashSale">
+                                        Update Flash Sale
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-brand-bg p-6 rounded-lg">
+                                <h4 class="font-medium text-brand-black mb-4">Flash Sale Products</h4>
+                                <div class="space-y-3 max-h-64 overflow-y-auto">
+                                    <!-- Flash sale product items would be listed here -->
+                                    <div class="flex items-center justify-between p-3 bg-brand-white rounded-lg">
+                                        <span class="text-brand-black">Minimalist Watch</span>
+                                        <button class="text-red-500 hover:text-red-700 transition-colors" data-event="click:removeFromFlashSale">
+                                            <i class="fas fa-times"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <button class="bg-brand-black text-brand-white px-4 py-2 rounded-lg hover:bg-gray-800 transition-colors w-full mt-4" data-event="click:addToFlashSale">
+                                    Add Products to Flash Sale
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: Admin Panel -->
+
+    <!-- @COMPONENT: Footer -->
+    <footer class="bg-brand-white border-t border-brand-border py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8">
+                <!-- Brand -->
+                <div>
+                    <h4 class="text-xl font-semibold text-brand-black mb-4">Graphmeg</h4>
+                    <p class="text-brand-grey mb-6">Make your ideas become true with our curated collection of minimalist products.</p>
+                    
+                    <!-- Social Media Links -->
+                    <div class="flex space-x-4" data-implementation="Admin configurable social media links">
+                        <a href="#" class="text-brand-grey hover:text-brand-black transition-colors" data-bind="socialMedia.instagram">
+                            <i class="fab fa-instagram text-xl"></i>
+                        </a>
+                        <a href="#" class="text-brand-grey hover:text-brand-black transition-colors" data-bind="socialMedia.facebook">
+                            <i class="fab fa-facebook text-xl"></i>
+                        </a>
+                        <a href="#" class="text-brand-grey hover:text-brand-black transition-colors" data-bind="socialMedia.twitter">
+                            <i class="fab fa-twitter text-xl"></i>
+                        </a>
+                        <a href="#" class="text-brand-grey hover:text-brand-black transition-colors" data-bind="socialMedia.youtube">
+                            <i class="fab fa-youtube text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Quick Links -->
+                <div>
+                    <h5 class="font-medium text-brand-black mb-4">Quick Links</h5>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-brand-grey hover:text-brand-black transition-colors">About Us</a></li>
+                        <li><a href="#" class="text-brand-grey hover:text-brand-black transition-colors">Contact</a></li>
+                        <li><a href="#" class="text-brand-grey hover:text-brand-black transition-colors">FAQ</a></li>
+                        <li><a href="#" class="text-brand-grey hover:text-brand-black transition-colors">Shipping Info</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Categories -->
+                <div>
+                    <h5 class="font-medium text-brand-black mb-4">Categories</h5>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-brand-grey hover:text-brand-black transition-colors">Home & Decor</a></li>
+                        <li><a href="#" class="text-brand-grey hover:text-brand-black transition-colors">Fashion Accessories</a></li>
+                        <li><a href="#" class="text-brand-grey hover:text-brand-black transition-colors">Tech Gadgets</a></li>
+                        <li><a href="#" class="text-brand-grey hover:text-brand-black transition-colors">Lifestyle</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Newsletter -->
+                <div>
+                    <h5 class="font-medium text-brand-black mb-4">Stay Updated</h5>
+                    <p class="text-brand-grey mb-4">Subscribe to get updates on new products and special offers.</p>
+                    <div class="flex">
+                        <input type="email" placeholder="Enter your email" class="flex-1 border border-brand-border rounded-l-lg px-3 py-2 focus:border-brand-black transition-colors">
+                        <button class="bg-brand-black text-brand-white px-4 py-2 rounded-r-lg hover:bg-gray-800 transition-colors" data-event="click:subscribe">
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Copyright -->
+            <div class="border-t border-brand-border mt-8 pt-8 text-center">
+                <p class="text-brand-grey">&copy; 2024 Graphmeg. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    <!-- @END_COMPONENT: Footer -->
+
+    <script>
+        // Basic interactivity for demo purposes
+        (function() {
+            // Product modal functionality
+            const productCards = document.querySelectorAll('[data-event="click:viewProduct"]');
+            const productModal = document.getElementById('productModal');
+            const closeModalBtn = document.querySelector('[data-event="click:closeModal"]');
+            
+            productCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    productModal.classList.remove('hidden');
+                    document.body.style.overflow = 'hidden';
+                });
+            });
+            
+            if (closeModalBtn) {
+                closeModalBtn.addEventListener('click', function() {
+                    productModal.classList.add('hidden');
+                    document.body.style.overflow = 'auto';
+                });
+            }
+            
+            // Close modal when clicking outside
+            productModal.addEventListener('click', function(e) {
+                if (e.target === productModal) {
+                    productModal.classList.add('hidden');
+                    document.body.style.overflow = 'auto';
+                }
+            });
+            
+            // Flash sale countdown demo
+            function updateCountdown() {
+                const hours = document.querySelector('[data-bind="timer.hours"]');
+                const minutes = document.querySelector('[data-bind="timer.minutes"]');
+                const seconds = document.querySelector('[data-bind="timer.seconds"]');
+                
+                if (hours && minutes && seconds) {
+                    let h = parseInt(hours.textContent);
+                    let m = parseInt(minutes.textContent);
+                    let s = parseInt(seconds.textContent);
+                    
+                    s--;
+                    if (s < 0) {
+                        s = 59;
+                        m--;
+                        if (m < 0) {
+                            m = 59;
+                            h--;
+                            if (h < 0) {
+                                h = 23;
+                            }
+                        }
+                    }
+                    
+                    hours.textContent = h.toString().padStart(2, '0');
+                    minutes.textContent = m.toString().padStart(2, '0');
+                    seconds.textContent = s.toString().padStart(2, '0');
+                }
+            }
+            
+            // Update countdown every second
+            setInterval(updateCountdown, 1000);
+            
+            // Quantity controls
+            const decreaseBtn = document.querySelector('[data-event="click:decreaseQuantity"]');
+            const increaseBtn = document.querySelector('[data-event="click:increaseQuantity"]');
+            const quantitySpan = document.querySelector('[data-bind="quantity"]');
+            
+            if (decreaseBtn && increaseBtn && quantitySpan) {
+                decreaseBtn.addEventListener('click', function() {
+                    let quantity = parseInt(quantitySpan.textContent);
+                    if (quantity > 1) {
+                        quantitySpan.textContent = quantity - 1;
+                    }
+                });
+                
+                increaseBtn.addEventListener('click', function() {
+                    let quantity = parseInt(quantitySpan.textContent);
+                    quantitySpan.textContent = quantity + 1;
+                });
+            }
+            
+            // Color selection
+            const colorButtons = document.querySelectorAll('[data-color]');
+            colorButtons.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    colorButtons.forEach(b => b.classList.remove('ring-2', 'ring-brand-black'));
+                    this.classList.add('ring-2', 'ring-brand-black');
+                });
+            });
+            
+            // Admin panel toggle (for demo - would require authentication in real app)
+            let adminClickCount = 0;
+            document.addEventListener('click', function(e) {
+                if (e.target.textContent === 'Graphmeg') {
+                    adminClickCount++;
+                    if (adminClickCount >= 5) {
+                        const adminPanel = document.getElementById('adminPanel');
+                        if (adminPanel) {
+                            adminPanel.classList.remove('hidden');
+                        }
+                        adminClickCount = 0;
+                    }
+                }
+            });
+            
+            // Close admin panel
+            const closeAdminBtn = document.querySelector('[data-event="click:closeAdminPanel"]');
+            const adminPanel = document.getElementById('adminPanel');
+            
+            if (closeAdminBtn && adminPanel) {
+                closeAdminBtn.addEventListener('click', function() {
+                    adminPanel.classList.add('hidden');
+                });
+            }
+            
+            // Admin tabs
+            const tabButtons = document.querySelectorAll('[data-tab]');
+            const tabContents = document.querySelectorAll('.tab-content');
+            
+            tabButtons.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const targetTab = this.getAttribute('data-tab');
+                    
+                    // Remove active states
+                    tabButtons.forEach(b => {
+                        b.classList.remove('border-brand-black', 'text-brand-black');
+                        b.classList.add('border-transparent', 'text-brand-grey');
+                    });
+                    
+                    // Add active state to clicked tab
+                    this.classList.add('border-brand-black', 'text-brand-black');
+                    this.classList.remove('border-transparent', 'text-brand-grey');
+                    
+                    // Hide all tab contents
+                    tabContents.forEach(content => {
+                        content.classList.add('hidden');
+                    });
+                    
+                    // Show target tab content
+                    const targetContent = document.getElementById(targetTab + 'Tab');
+                    if (targetContent) {
+                        targetContent.classList.remove('hidden');
+                    }
+                });
+            });
+            
+        })();
+        
+        // TODO: Implement actual business logic for:
+        // - Product filtering and search
+        // - Cart management
+        // - User authentication
+        // - Admin functionality
+        // - WhatsApp integration
+        // - Shopee integration
+        // - Flash sale timer with real end dates
+        // - Image gallery navigation
+        // - Form submissions
+        // - Newsletter subscription
+        // - Social media integration
+    </script>
+</body>
+</html>
